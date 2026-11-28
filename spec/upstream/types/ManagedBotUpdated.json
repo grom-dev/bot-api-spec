@@ -12,7 +12,7 @@
       "name": "bot",
       "rawType": "User",
       "required": true,
-      "description": "Information about the bot. Token of the bot can be fetched using the method [getManagedBotToken](https://core.telegram.org/bots/api#getmanagedbottoken)."
+      "description": "Information about the bot. The token of the bot can be fetched using the method [getManagedBotToken](https://core.telegram.org/bots/api#getmanagedbottoken)."
     }
   ]
 }

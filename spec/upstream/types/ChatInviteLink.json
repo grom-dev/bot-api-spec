@@ -42,7 +42,7 @@
       "name": "expire_date",
       "rawType": "Integer",
       "required": false,
-      "description": "Point in time (Unix timestamp) when the link will expire or has been expired"
+      "description": "Point in time (Unix timestamp) when the link will expire or has expired"
     },
     {
       "name": "member_limit",

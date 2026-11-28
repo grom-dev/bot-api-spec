@@ -303,10 +303,16 @@
       "description": "Message is a voice message, information about the file"
     },
     {
+      "name": "widget",
+      "rawType": "Widget",
+      "required": false,
+      "description": "Message is an HTML widget, information about the widget"
+    },
+    {
       "name": "caption",
       "rawType": "String",
       "required": false,
-      "description": "Caption for the animation, audio, document, paid media, photo, video or voice"
+      "description": "Caption for the animation, audio, document, live photo, paid media, photo, video, voice, or widget"
     },
     {
       "name": "caption_entities",
@@ -318,7 +324,7 @@
       "name": "show_caption_above_media",
       "rawType": "True",
       "required": false,
-      "description": "_True_, if the caption must be shown above the message media"
+      "description": "_True_, if the caption must be shown above the message media or the widget"
     },
     {
       "name": "has_media_spoiler",
@@ -402,7 +408,7 @@
       "name": "new_chat_photo",
       "rawType": "Array of PhotoSize",
       "required": false,
-      "description": "A chat photo was change to this value"
+      "description": "A chat photo was changed to this value"
     },
     {
       "name": "delete_chat_photo",
@@ -420,13 +426,13 @@
       "name": "supergroup_chat_created",
       "rawType": "True",
       "required": false,
-      "description": "Service message: the supergroup has been created. This field can't be received in a message coming through updates, because bot can't be a member of a supergroup when it is created. It can only be found in reply\\_to\\_message if someone replies to a very first message in a directly created supergroup."
+      "description": "Service message: the supergroup has been created. This field can't be received in a message coming through updates, because a bot can't be a member of a supergroup when it is created. It can only be found in reply\\_to\\_message if someone replies to the very first message in a directly created supergroup."
     },
     {
       "name": "channel_chat_created",
       "rawType": "True",
       "required": false,
-      "description": "Service message: the channel has been created. This field can't be received in a message coming through updates, because bot can't be a member of a channel when it is created. It can only be found in reply\\_to\\_message if someone replies to a very first message in a channel."
+      "description": "Service message: the channel has been created. This field can't be received in a message coming through updates, because a bot can't be a member of a channel when it is created. It can only be found in reply\\_to\\_message if someone replies to the very first message in a channel."
     },
     {
       "name": "message_auto_delete_timer_changed",
@@ -438,13 +444,13 @@
       "name": "migrate_to_chat_id",
       "rawType": "Integer",
       "required": false,
-      "description": "The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier."
+      "description": "The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier."
     },
     {
       "name": "migrate_from_chat_id",
       "rawType": "Integer",
       "required": false,
-      "description": "The supergroup has been migrated from a group with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier."
+      "description": "The supergroup has been migrated from a group with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier."
     },
     {
       "name": "pinned_message",
@@ -510,7 +516,7 @@
       "name": "write_access_allowed",
       "rawType": "WriteAccessAllowed",
       "required": false,
-      "description": "Service message: the user allowed the bot to write messages after adding it to the attachment or side menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method [requestWriteAccess](https://core.telegram.org/bots/webapps#initializing-mini-apps)"
+      "description": "Service message: the user allowed the bot to write messages after adding it to the attachment or side menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method [requestWriteAccess](https://core.telegram.org/bots/webapps#initializing-mini-apps), or the user was invited to the private chat with the bot by the owner of the bot"
     },
     {
       "name": "passport_data",
@@ -645,6 +651,12 @@
       "description": "Service message: the price for paid messages has changed in the chat"
     },
     {
+      "name": "paid_messages_waived",
+      "rawType": "PaidMessagesWaived",
+      "required": false,
+      "description": "Service message: the sender of the message used a link of the other user, which allows sending messages to the user without paying Telegram Stars"
+    },
+    {
       "name": "poll_option_added",
       "rawType": "PollOptionAdded",
       "required": false,
@@ -685,6 +697,12 @@
       "rawType": "SuggestedPostRefunded",
       "required": false,
       "description": "Service message: payment for a suggested post was refunded"
+    },
+    {
+      "name": "ton_wallet_transfer",
+      "rawType": "TonWalletTransfer",
+      "required": false,
+      "description": "Service message: a transfer with a TON wallet"
     },
     {
       "name": "video_chat_scheduled",

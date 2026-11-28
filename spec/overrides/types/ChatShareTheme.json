@@ -1,0 +1,12 @@
+{
+  "oneOf": [
+    {
+      "type": "api-type",
+      "name": "ChatShareThemeEmoji"
+    },
+    {
+      "type": "api-type",
+      "name": "ChatShareThemeUniqueGift"
+    }
+  ]
+}

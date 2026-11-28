@@ -80,6 +80,10 @@
     },
     {
       "type": "api-type",
+      "name": "RichTextTonAddress"
+    },
+    {
+      "type": "api-type",
       "name": "RichTextMention"
     },
     {

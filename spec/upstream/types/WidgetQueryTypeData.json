@@ -1,0 +1,18 @@
+{
+  "name": "WidgetQueryTypeData",
+  "description": "The query contains data for the bot.",
+  "fields": [
+    {
+      "name": "type",
+      "rawType": "String",
+      "required": true,
+      "description": "Type of the query, always “data”"
+    },
+    {
+      "name": "wallet_card",
+      "rawType": "TonWalletCard",
+      "required": false,
+      "description": "TON wallet card of the user who sent the query, if it was sent to the bot along with the query"
+    }
+  ]
+}

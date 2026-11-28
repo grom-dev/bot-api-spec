@@ -24,7 +24,7 @@
       "name": "rich_message",
       "rawType": "InputRichMessage",
       "required": true,
-      "description": "The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL isn't supported."
+      "description": "The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL aren't supported."
     },
     {
       "name": "can_stop",

@@ -48,7 +48,7 @@
       "name": "is_premium",
       "rawType": "True",
       "required": false,
-      "description": "_True_, if the original regular gift was exclusively purchaseable by Telegram Premium subscribers"
+      "description": "_True_, if the original regular gift was exclusively purchasable by Telegram Premium subscribers"
     },
     {
       "name": "is_burned",

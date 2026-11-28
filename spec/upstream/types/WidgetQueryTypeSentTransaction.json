@@ -1,0 +1,24 @@
+{
+  "name": "WidgetQueryTypeSentTransaction",
+  "description": "The query notifies the bot about a transaction sent from a TON wallet of the user who sent the query.",
+  "fields": [
+    {
+      "name": "type",
+      "rawType": "String",
+      "required": true,
+      "description": "Type of the query, always “sent\\_transaction”"
+    },
+    {
+      "name": "wallet",
+      "rawType": "WidgetQueryWallet",
+      "required": true,
+      "description": "The wallet from which the transaction was sent"
+    },
+    {
+      "name": "msg_hash",
+      "rawType": "String",
+      "required": true,
+      "description": "Value of _msg\\_hash_ of the transaction"
+    }
+  ]
+}

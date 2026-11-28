@@ -1,6 +1,6 @@
 {
   "name": "editChatSubscriptionInviteLink",
-  "description": "Use this method to edit a subscription invite link created by the bot. The bot must have the _can\\_invite\\_users_ administrator rights. Returns the edited invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.",
+  "description": "Use this method to edit a subscription invite link created by the bot. The bot must have the _can\\_invite\\_users_ administrator right. Returns the edited invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.",
   "parameters": [
     {
       "name": "chat_id",

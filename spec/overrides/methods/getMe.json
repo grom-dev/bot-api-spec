@@ -1,6 +1,6 @@
 {
   "returnType": {
     "type": "api-type",
-    "name": "User"
+    "name": "BotFullInfo"
   }
 }

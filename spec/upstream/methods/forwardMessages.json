@@ -6,7 +6,7 @@
       "name": "chat_id",
       "rawType": "Integer or String",
       "required": true,
-      "description": "Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`"
+      "description": "Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`"
     },
     {
       "name": "message_thread_id",
@@ -24,7 +24,7 @@
       "name": "from_chat_id",
       "rawType": "Integer or String",
       "required": true,
-      "description": "Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup or channel in the format `@username`)"
+      "description": "Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup, or channel in the format `@username`)"
     },
     {
       "name": "message_ids",

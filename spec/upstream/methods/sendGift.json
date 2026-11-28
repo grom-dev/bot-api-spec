@@ -12,7 +12,7 @@
       "name": "chat_id",
       "rawType": "Integer or String",
       "required": false,
-      "description": "Required if _user\\_id_ is not specified. Unique identifier for the chat or username of the channel (in the format `@username`) that will receive the gift."
+      "description": "Required if _user\\_id_ is not specified. Unique identifier for the chat that will receive the gift or username of the channel in the format `@username`."
     },
     {
       "name": "gift_id",

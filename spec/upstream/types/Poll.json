@@ -60,13 +60,13 @@
       "name": "allows_revoting",
       "rawType": "Boolean",
       "required": true,
-      "description": "_True_, if the poll allows to change the chosen answer options"
+      "description": "_True_, if the poll allows changing the chosen answer options"
     },
     {
       "name": "members_only",
       "rawType": "Boolean",
       "required": true,
-      "description": "_True_ if voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours"
+      "description": "_True_, if voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours"
     },
     {
       "name": "country_codes",

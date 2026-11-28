@@ -1,6 +1,6 @@
 {
   "name": "setChatPermissions",
-  "description": "Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the _can\\_restrict\\_members_ administrator rights. Returns _True_ on success.",
+  "description": "Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the _can\\_restrict\\_members_ administrator right. Returns _True_ on success.",
   "parameters": [
     {
       "name": "chat_id",

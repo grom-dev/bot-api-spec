@@ -30,7 +30,7 @@
       "name": "keywords",
       "rawType": "Array of String",
       "required": false,
-      "description": "List of 0-20 search keywords for the sticker with total length of up to 64 characters. For “regular” and “custom\\_emoji” stickers only."
+      "description": "List of 0-20 search keywords for the sticker with a total length of up to 64 characters. For “regular” and “custom\\_emoji” stickers only."
     }
   ]
 }

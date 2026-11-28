@@ -18,7 +18,7 @@
       "name": "winner_count",
       "rawType": "Integer",
       "required": true,
-      "description": "The number of users which are supposed to be selected as winners of the giveaway"
+      "description": "The number of users who are supposed to be selected as winners of the giveaway"
     },
     {
       "name": "only_new_members",
@@ -36,7 +36,7 @@
       "name": "prize_description",
       "rawType": "String",
       "required": false,
-      "description": "Description of additional giveaway prize"
+      "description": "Description of an additional giveaway prize"
     },
     {
       "name": "country_codes",

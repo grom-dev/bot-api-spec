@@ -1,6 +1,6 @@
 {
   "name": "Gifts",
-  "description": "This object represent a list of gifts.",
+  "description": "This object represents a list of gifts.",
   "fields": [
     {
       "name": "gifts",

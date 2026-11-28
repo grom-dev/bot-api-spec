@@ -1,0 +1,12 @@
+{
+  "name": "getUniqueGift",
+  "description": "Use this method to get information about a unique gift by its name. Returns a [UniqueGift](https://core.telegram.org/bots/api#uniquegift) object on success.",
+  "parameters": [
+    {
+      "name": "name",
+      "rawType": "String",
+      "required": true,
+      "description": "Unique name of the gift"
+    }
+  ]
+}

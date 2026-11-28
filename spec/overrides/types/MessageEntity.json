@@ -34,6 +34,14 @@
           },
           {
             "type": "str",
+            "literal": "bank_card_number"
+          },
+          {
+            "type": "str",
+            "literal": "ton_address"
+          },
+          {
+            "type": "str",
             "literal": "bold"
           },
           {

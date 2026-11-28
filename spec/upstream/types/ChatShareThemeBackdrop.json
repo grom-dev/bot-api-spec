@@ -1,0 +1,24 @@
+{
+  "name": "ChatShareThemeBackdrop",
+  "description": "This object describes a backdrop, which can be used as the background of a theme of the screen for sharing a link to a user or a chat.",
+  "fields": [
+    {
+      "name": "id",
+      "rawType": "Integer",
+      "required": true,
+      "description": "Unique identifier of the backdrop"
+    },
+    {
+      "name": "name",
+      "rawType": "String",
+      "required": true,
+      "description": "Name of the backdrop"
+    },
+    {
+      "name": "colors",
+      "rawType": "UniqueGiftBackdropColors",
+      "required": true,
+      "description": "Colors of the backdrop"
+    }
+  ]
+}

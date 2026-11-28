@@ -6,7 +6,7 @@
       "name": "for_channels",
       "rawType": "Boolean",
       "required": false,
-      "description": "Pass _True_ to get default administrator rights of the bot in channels. Otherwise, default administrator rights of the bot for groups and supergroups will be returned."
+      "description": "Pass _True_ to get the default administrator rights of the bot in channels. Otherwise, the default administrator rights of the bot for groups and supergroups will be returned."
     }
   ]
 }

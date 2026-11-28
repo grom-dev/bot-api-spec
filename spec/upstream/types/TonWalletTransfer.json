@@ -1,0 +1,30 @@
+{
+  "name": "TonWalletTransfer",
+  "description": "Describes a service message about a transfer with a TON wallet.",
+  "fields": [
+    {
+      "name": "transaction_id",
+      "rawType": "String",
+      "required": true,
+      "description": "Unique identifier of the transaction; may be empty if the transfer hasn't been sent yet"
+    },
+    {
+      "name": "peer_address",
+      "rawType": "String",
+      "required": true,
+      "description": "Address of the transfer peer in the TON blockchain"
+    },
+    {
+      "name": "amount",
+      "rawType": "String",
+      "required": true,
+      "description": "The amount of transferred cryptocurrency, in the _smallest units_ of the cryptocurrency, as a decimal number; negative for outgoing transfers"
+    },
+    {
+      "name": "comment",
+      "rawType": "String",
+      "required": false,
+      "description": "Comment added to the transfer; omitted if the comment is encrypted"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "setBusinessAccountBio",
-  "description": "Changes the bio of a managed business account. Requires the _can\\_change\\_bio_ business bot right. Returns _True_ on success.",
+  "description": "Changes the bio of a managed business account. Requires the _can\\_edit\\_bio_ business bot right. Returns _True_ on success.",
   "parameters": [
     {
       "name": "business_connection_id",

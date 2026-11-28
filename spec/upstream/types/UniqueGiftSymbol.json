@@ -18,7 +18,7 @@
       "name": "rarity_per_mille",
       "rawType": "Integer",
       "required": true,
-      "description": "The number of unique gifts that receive this model for every 1000 gifts upgraded"
+      "description": "The number of unique gifts that receive this symbol for every 1000 gifts upgraded"
     }
   ]
 }

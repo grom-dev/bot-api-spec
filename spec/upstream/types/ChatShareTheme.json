@@ -1,0 +1,5 @@
+{
+  "name": "ChatShareTheme",
+  "description": "This object describes the theme of the screen for sharing a link to a user or a chat. Currently, it can be one of\n\n-   [ChatShareThemeEmoji](https://core.telegram.org/bots/api#chatsharethemeemoji)\n-   [ChatShareThemeUniqueGift](https://core.telegram.org/bots/api#chatsharethemeuniquegift)",
+  "fields": null
+}

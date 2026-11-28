@@ -24,7 +24,7 @@
       "name": "shipping_address",
       "rawType": "ShippingAddress",
       "required": true,
-      "description": "User specified shipping address"
+      "description": "User-specified shipping address"
     }
   ]
 }

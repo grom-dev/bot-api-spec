@@ -2,5 +2,29 @@
   "returnType": {
     "type": "bool",
     "literal": true
+  },
+  "parameters": {
+    "custom_description_parse_mode": {
+      "type": {
+        "type": "union",
+        "types": [
+          {
+            "type": "str",
+            "literal": "HTML"
+          },
+          {
+            "type": "str",
+            "literal": "MarkdownV2"
+          },
+          {
+            "type": "str",
+            "literal": "Markdown"
+          }
+        ]
+      }
+    },
+    "custom_description_entities": {
+      "description": "An array of special entities that appear in the custom description, which can be specified instead of _custom\\_description\\_parse\\_mode_. Only “text\\_link” entities are supported."
+    }
   }
 }

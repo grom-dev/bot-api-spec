@@ -1,0 +1,120 @@
+{
+  "name": "sendWidget",
+  "description": "Use this method to send a message with an [HTML widget](https://core.telegram.org/bots/widgets). Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.",
+  "parameters": [
+    {
+      "name": "chat_id",
+      "rawType": "Integer or String",
+      "required": true,
+      "description": "Unique identifier for the target chat or username of the target supergroup in the format `@username`"
+    },
+    {
+      "name": "message_thread_id",
+      "rawType": "Integer",
+      "required": false,
+      "description": "Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only"
+    },
+    {
+      "name": "html",
+      "rawType": "String",
+      "required": true,
+      "description": "HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level."
+    },
+    {
+      "name": "width",
+      "rawType": "Integer",
+      "required": false,
+      "description": "Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble."
+    },
+    {
+      "name": "height",
+      "rawType": "Integer",
+      "required": false,
+      "description": "Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600."
+    },
+    {
+      "name": "public_data",
+      "rawType": "String",
+      "required": false,
+      "description": "Public data of the widget, 0-1024 bytes, which will be available wherever the widget is shown. If the widget is shared, then all messages with it will have the same public data."
+    },
+    {
+      "name": "chat_data",
+      "rawType": "String",
+      "required": false,
+      "description": "Data of the widget, which is specific to the message, 0-1024 bytes"
+    },
+    {
+      "name": "caption",
+      "rawType": "String",
+      "required": false,
+      "description": "Widget caption, 0-1024 characters after entities parsing"
+    },
+    {
+      "name": "parse_mode",
+      "rawType": "String",
+      "required": false,
+      "description": "Mode for parsing entities in the widget caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details."
+    },
+    {
+      "name": "caption_entities",
+      "rawType": "Array of MessageEntity",
+      "required": false,
+      "description": "A JSON-serialized list of special entities that appear in the caption, which can be specified instead of _parse\\_mode_"
+    },
+    {
+      "name": "show_caption_above_media",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Pass _True_ if the caption must be shown above the widget"
+    },
+    {
+      "name": "allow_queries",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Pass _True_ to allow the widget to send queries to the bot"
+    },
+    {
+      "name": "is_shared",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Pass _True_ to create a shared widget, which can be sent again using the method [sendSharedWidget](https://core.telegram.org/bots/api#sendsharedwidget)"
+    },
+    {
+      "name": "disable_notification",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Sends the message [silently](https://telegram.org/blog/channels-2-0#silent-messages). Users will receive a notification with no sound."
+    },
+    {
+      "name": "protect_content",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Protects the contents of the sent message from forwarding and saving"
+    },
+    {
+      "name": "allow_paid_broadcast",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Pass _True_ to allow up to 1000 messages per second, ignoring [broadcasting limits](https://core.telegram.org/bots/faq#how-can-i-message-all-of-my-bot-39s-subscribers-at-once) for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance."
+    },
+    {
+      "name": "message_effect_id",
+      "rawType": "String",
+      "required": false,
+      "description": "Unique identifier of the message effect to be added to the message; for private chats only"
+    },
+    {
+      "name": "reply_parameters",
+      "rawType": "ReplyParameters",
+      "required": false,
+      "description": "Description of the message to reply to"
+    },
+    {
+      "name": "reply_markup",
+      "rawType": "InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply",
+      "required": false,
+      "description": "Additional interface options. A JSON-serialized object for an [inline keyboard](https://core.telegram.org/bots/features#inline-keyboards), [custom reply keyboard](https://core.telegram.org/bots/features#keyboards), instructions to remove a reply keyboard or to force a reply from the user."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "InputRichBlockExpandableBlockQuotation",
-  "description": "A block quotation, corresponding to the HTML tag `<blockquote>` with custom attribute `\"expandable\"`.",
+  "description": "A block quotation, corresponding to the HTML tag `<blockquote>` with the custom attribute `\"expandable\"`.",
   "fields": [
     {
       "name": "type",
@@ -9,8 +9,8 @@
       "description": "Type of the block, always “expandable\\_blockquote”"
     },
     {
-      "name": "text",
-      "rawType": "RichText",
+      "name": "blocks",
+      "rawType": "Array of InputRichBlock",
       "required": true,
       "description": "Content of the block"
     },

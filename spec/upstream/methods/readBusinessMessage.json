@@ -1,6 +1,6 @@
 {
   "name": "readBusinessMessage",
-  "description": "Marks incoming message as read on behalf of a business account. Requires the _can\\_read\\_messages_ business bot right. Returns _True_ on success.",
+  "description": "Marks an incoming message as read on behalf of a business account. Requires the _can\\_read\\_messages_ business bot right. Returns _True_ on success.",
   "parameters": [
     {
       "name": "business_connection_id",

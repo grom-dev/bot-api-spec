@@ -12,7 +12,7 @@
       "name": "chat_id",
       "rawType": "Integer or String",
       "required": true,
-      "description": "Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat's balance. Otherwise, they will be credited to the bot's balance."
+      "description": "Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat's balance. Otherwise, they will be credited to the bot's balance."
     },
     {
       "name": "message_thread_id",
@@ -42,7 +42,7 @@
       "name": "payload",
       "rawType": "String",
       "required": false,
-      "description": "Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user, use it for your internal processes."
+      "description": "Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user; use it for your internal processes."
     },
     {
       "name": "caption",

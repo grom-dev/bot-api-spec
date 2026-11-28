@@ -54,7 +54,7 @@
       "name": "can_change_info",
       "rawType": "Boolean",
       "required": false,
-      "description": "Pass _True_ if the administrator can change chat title, photo and other settings"
+      "description": "Pass _True_ if the administrator can change the chat title, photo and other settings"
     },
     {
       "name": "can_invite_users",

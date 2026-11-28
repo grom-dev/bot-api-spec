@@ -5,7 +5,7 @@
   },
   "parameters": {
     "keywords": {
-      "description": "An array of 0-20 search keywords for the sticker with total length of up to 64 characters"
+      "description": "An array of 0-20 search keywords for the sticker with a total length of up to 64 characters"
     }
   }
 }
