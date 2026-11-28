@@ -6917,7 +6917,21 @@ const answerChatJoinRequestQuery: ApiMethod = {
     {
       name: 'result',
       type: {
-        type: 'str',
+        type: 'union',
+        types: [
+          {
+            type: 'str',
+            literal: 'approve',
+          },
+          {
+            type: 'str',
+            literal: 'decline',
+          },
+          {
+            type: 'str',
+            literal: 'queue',
+          },
+        ],
       },
       description: {
         markdown: 'Result of the query. Must be either “approve” to allow the user to join the chat, “decline” to disallow the user to join the chat, or “queue” to leave the decision to other administrators.',

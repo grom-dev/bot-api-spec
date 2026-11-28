@@ -1,0 +1,23 @@
+{
+  "fields": {
+    "state": {
+      "type": {
+        "type": "union",
+        "types": [
+          {
+            "type": "str",
+            "literal": "canceled"
+          },
+          {
+            "type": "str",
+            "literal": "active"
+          },
+          {
+            "type": "str",
+            "literal": "failed"
+          }
+        ]
+      }
+    }
+  }
+}

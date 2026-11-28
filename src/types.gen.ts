@@ -6379,7 +6379,21 @@ const BotSubscriptionUpdated = t({
     {
       name: 'state',
       type: {
-        type: 'str',
+        type: 'union',
+        types: [
+          {
+            type: 'str',
+            literal: 'canceled',
+          },
+          {
+            type: 'str',
+            literal: 'active',
+          },
+          {
+            type: 'str',
+            literal: 'failed',
+          },
+        ],
       },
       description: {
         markdown: 'The new state of the subscription. Currently, it can be one of “canceled” if the user canceled the subscription, “active” if the user re-enabled a previously canceled subscription, or “failed” if payment for the subscription failed.',

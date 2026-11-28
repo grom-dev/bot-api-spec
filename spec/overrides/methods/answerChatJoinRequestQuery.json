@@ -2,5 +2,26 @@
   "returnType": {
     "type": "bool",
     "literal": true
+  },
+  "parameters": {
+    "result": {
+      "type": {
+        "type": "union",
+        "types": [
+          {
+            "type": "str",
+            "literal": "approve"
+          },
+          {
+            "type": "str",
+            "literal": "decline"
+          },
+          {
+            "type": "str",
+            "literal": "queue"
+          }
+        ]
+      }
+    }
   }
 }
