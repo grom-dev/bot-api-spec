@@ -1,0 +1,42 @@
+{
+  "name": "InputSharedWidgetMessageContent",
+  "description": "Represents the [content](https://core.telegram.org/bots/api#inputmessagecontent) of a message with a shared widget to be sent as the result of an inline query. Currently, widgets can't be sent in response to inline queries in the production environment.",
+  "fields": [
+    {
+      "name": "widget_id",
+      "rawType": "String",
+      "required": true,
+      "description": "Unique identifier of the shared widget created by the bot"
+    },
+    {
+      "name": "chat_data",
+      "rawType": "String",
+      "required": false,
+      "description": "Data of the widget, which is specific to the message, 0-1024 bytes"
+    },
+    {
+      "name": "caption",
+      "rawType": "String",
+      "required": false,
+      "description": "Widget caption, 0-1024 characters after entities parsing"
+    },
+    {
+      "name": "parse_mode",
+      "rawType": "String",
+      "required": false,
+      "description": "Mode for parsing entities in the widget caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details."
+    },
+    {
+      "name": "caption_entities",
+      "rawType": "Array of MessageEntity",
+      "required": false,
+      "description": "List of special entities that appear in the caption, which can be specified instead of _parse\\_mode_"
+    },
+    {
+      "name": "show_caption_above_media",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Pass _True_ if the caption must be shown above the widget"
+    }
+  ]
+}

@@ -38,7 +38,7 @@ const getUpdates: ApiMethod = {
         type: 'int32',
       },
       description: {
-        markdown: 'Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive, short polling should be used for testing purposes only.',
+        markdown: 'Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive; short polling should be used for testing purposes only.',
       },
       required: false,
     },
@@ -68,7 +68,7 @@ const getUpdates: ApiMethod = {
 const setWebhook: ApiMethod = {
   name: 'setWebhook',
   description: {
-    markdown: 'Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized [Update](https://core.telegram.org/bots/api#update). In case of an unsuccessful request (a request with response [HTTP status code](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) different from `2XY`), we will repeat the request and give up after a reasonable amount of attempts. Returns _True_ on success.\n\nIf you\'d like to make sure that the webhook was set by you, you can specify secret data in the parameter _secret\\_token_. If specified, the request will contain a header “X-Telegram-Bot-Api-Secret-Token” with the secret token as content.\n\n> **Notes**\n> \n> **1.** You will not be able to receive updates using [getUpdates](https://core.telegram.org/bots/api#getupdates) for as long as an outgoing webhook is set up.\n> \n> **2.** To use a self-signed certificate, you need to upload your [public key certificate](https://core.telegram.org/bots/self-signed) using _certificate_ parameter. Please upload as InputFile, sending a String will not work.\n> \n> **3.** Ports currently supported _for webhooks_: **443, 80, 88, 8443**.\n> \n> If you\'re having any trouble setting up webhooks, please check out this [amazing guide to webhooks](https://core.telegram.org/bots/webhooks).',
+    markdown: 'Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized [Update](https://core.telegram.org/bots/api#update). In case of an unsuccessful request (a request with response [HTTP status code](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes) different from `2XY`), we will repeat the request and give up after a reasonable number of attempts. Returns _True_ on success.\n\nIf you\'d like to make sure that the webhook was set by you, you can specify secret data in the parameter _secret\\_token_. If specified, the request will contain a header “X-Telegram-Bot-Api-Secret-Token” with the secret token as content.\n\n> **Notes**\n> \n> **1.** You will not be able to receive updates using [getUpdates](https://core.telegram.org/bots/api#getupdates) for as long as an outgoing webhook is set up.\n> \n> **2.** To use a self-signed certificate, you need to upload your [public key certificate](https://core.telegram.org/bots/self-signed) using the _certificate_ parameter. Please upload it as InputFile; sending a String will not work.\n> \n> **3.** Ports currently supported _for webhooks_: **443, 80, 88, 8443**.\n> \n> If you\'re having any trouble setting up webhooks, please check out this [amazing guide to webhooks](https://core.telegram.org/bots/webhooks).',
   },
   parameters: [
     {
@@ -120,7 +120,7 @@ const setWebhook: ApiMethod = {
         },
       },
       description: {
-        markdown: 'An array of the update types you want your bot to receive. For example, specify `["message", "edited_channel_post", "callback_query"]` to only receive updates of these types. See [Update](https://core.telegram.org/bots/api#update) for a complete list of available update types. Specify an empty list to receive all update types except _chat\\_member_, _message\\_reaction_, and _message\\_reaction\\_count_ (default). If not specified, the previous setting will be used.\n\nPlease note that this parameter doesn\'t affect updates created before the call to the setWebhook, so unwanted updates may be received for a short period of time.',
+        markdown: 'An array of the update types you want your bot to receive. For example, specify `["message", "edited_channel_post", "callback_query"]` to only receive updates of these types. See [Update](https://core.telegram.org/bots/api#update) for a complete list of available update types. Specify an empty list to receive all update types except _chat\\_member_, _message\\_reaction_, and _message\\_reaction\\_count_ (default). If not specified, the previous setting will be used.\n\nPlease note that this parameter doesn\'t affect updates created before the call to setWebhook, so unwanted updates may be received for a short period of time.',
       },
       required: false,
     },
@@ -177,7 +177,7 @@ const deleteWebhook: ApiMethod = {
 const getWebhookInfo: ApiMethod = {
   name: 'getWebhookInfo',
   description: {
-    markdown: 'Use this method to get current webhook status. Requires no parameters. On success, returns a [WebhookInfo](https://core.telegram.org/bots/api#webhookinfo) object. If the bot is using [getUpdates](https://core.telegram.org/bots/api#getupdates), will return an object with the _url_ field empty.',
+    markdown: 'Use this method to get the current webhook status. Requires no parameters. On success, returns a [WebhookInfo](https://core.telegram.org/bots/api#webhookinfo) object. If the bot is using [getUpdates](https://core.telegram.org/bots/api#getupdates), it will return an object with the _url_ field empty.',
   },
   parameters: [],
   returnType: {
@@ -189,19 +189,19 @@ const getWebhookInfo: ApiMethod = {
 const getMe: ApiMethod = {
   name: 'getMe',
   description: {
-    markdown: 'A simple method for testing your bot\'s authentication token. Requires no parameters. Returns basic information about the bot in form of a [User](https://core.telegram.org/bots/api#user) object.',
+    markdown: 'A simple method for testing your bot\'s authentication token. Requires no parameters. Returns information about the bot in the form of a [BotFullInfo](https://core.telegram.org/bots/api#botfullinfo) object.',
   },
   parameters: [],
   returnType: {
     type: 'api-type',
-    name: 'User',
+    name: 'BotFullInfo',
   },
 }
 
 const logOut: ApiMethod = {
   name: 'logOut',
   description: {
-    markdown: 'Use this method to log out from the cloud Bot API server before launching the bot locally. You **must** log out the bot before running it locally, otherwise there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log in back to the cloud Bot API server for 10 minutes. Returns _True_ on success. Requires no parameters.',
+    markdown: 'Use this method to log out from the cloud Bot API server before launching the bot locally. You **must** log out the bot before running it locally; otherwise, there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log back in to the cloud Bot API server for 10 minutes. Returns _True_ on success. Requires no parameters.',
   },
   parameters: [],
   returnType: {
@@ -252,9 +252,9 @@ const sendMessage: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query',
       },
-      required: true,
+      required: false,
     },
     {
       name: 'message_thread_id',
@@ -463,7 +463,7 @@ const forwardMessage: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`',
       },
       required: true,
     },
@@ -501,7 +501,7 @@ const forwardMessage: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup or channel in the format `@username`)',
+        markdown: 'Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format `@username`)',
       },
       required: true,
     },
@@ -593,7 +593,7 @@ const forwardMessages: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`',
       },
       required: true,
     },
@@ -631,7 +631,7 @@ const forwardMessages: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup or channel in the format `@username`)',
+        markdown: 'Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup, or channel in the format `@username`)',
       },
       required: true,
     },
@@ -681,7 +681,7 @@ const forwardMessages: ApiMethod = {
 const copyMessage: ApiMethod = {
   name: 'copyMessage',
   description: {
-    markdown: 'Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, and invoice messages can\'t be copied. A quiz [poll](https://core.telegram.org/bots/api#poll) can be copied only if the value of the field _correct\\_option\\_ids_ is known to the bot. The method is analogous to the method [forwardMessage](https://core.telegram.org/bots/api#forwardmessage), but the copied message doesn\'t have a link to the original message. Returns the [MessageId](https://core.telegram.org/bots/api#messageid) of the sent message on success.',
+    markdown: 'Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can\'t be copied. A quiz [poll](https://core.telegram.org/bots/api#poll) can be copied only if the value of the field _correct\\_option\\_ids_ is known to the bot. The method is analogous to the method [forwardMessage](https://core.telegram.org/bots/api#forwardmessage), but the copied message doesn\'t have a link to the original message. Returns the [MessageId](https://core.telegram.org/bots/api#messageid) of the sent message on success.',
   },
   parameters: [
     {
@@ -698,7 +698,7 @@ const copyMessage: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`',
       },
       required: true,
     },
@@ -736,7 +736,7 @@ const copyMessage: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup or channel in the format `@username`)',
+        markdown: 'Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format `@username`)',
       },
       required: true,
     },
@@ -918,7 +918,7 @@ const copyMessage: ApiMethod = {
 const copyMessages: ApiMethod = {
   name: 'copyMessages',
   description: {
-    markdown: 'Use this method to copy messages of any kind. If some of the specified messages can\'t be found or copied, they are skipped. Service messages, paid media messages, giveaway messages, giveaway winners messages, and invoice messages can\'t be copied. A quiz [poll](https://core.telegram.org/bots/api#poll) can be copied only if the value of the field _correct\\_option\\_ids_ is known to the bot. The method is analogous to the method [forwardMessages](https://core.telegram.org/bots/api#forwardmessages), but the copied messages don\'t have a link to the original message. Album grouping is kept for copied messages. On success, an Array of [MessageId](https://core.telegram.org/bots/api#messageid) of the sent messages is returned.',
+    markdown: 'Use this method to copy messages of any kind. If some of the specified messages can\'t be found or copied, they are skipped. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can\'t be copied. A quiz [poll](https://core.telegram.org/bots/api#poll) can be copied only if the value of the field _correct\\_option\\_ids_ is known to the bot. The method is analogous to the method [forwardMessages](https://core.telegram.org/bots/api#forwardmessages), but the copied messages don\'t have a link to the original message. Album grouping is kept for copied messages. On success, an Array of [MessageId](https://core.telegram.org/bots/api#messageid) of the sent messages is returned.',
   },
   parameters: [
     {
@@ -935,7 +935,7 @@ const copyMessages: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`',
       },
       required: true,
     },
@@ -973,7 +973,7 @@ const copyMessages: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup or channel in the format `@username`)',
+        markdown: 'Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup, or channel in the format `@username`)',
       },
       required: true,
     },
@@ -1060,9 +1060,9 @@ const sendPhoto: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query',
       },
-      required: true,
+      required: false,
     },
     {
       name: 'message_thread_id',
@@ -1308,9 +1308,9 @@ const sendLivePhoto: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target channel (in the format `@channelusername`)',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query',
       },
-      required: true,
+      required: false,
     },
     {
       name: 'message_thread_id',
@@ -1375,7 +1375,7 @@ const sendLivePhoto: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'The static photo to send. Pass a file\\_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files). Sending live photos by a URL is currently unsupported.',
+        markdown: 'The static photo to send. Pass a file\\_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new photo using multipart/form-data. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files). Sending live photos by a URL is currently unsupported.',
       },
       required: true,
     },
@@ -1385,7 +1385,7 @@ const sendLivePhoto: ApiMethod = {
         type: 'str',
       },
       description: {
-        markdown: 'Video caption (may also be used when resending videos by _file\\_id_), 0-1024 characters after entities parsing',
+        markdown: 'Live photo caption (may also be used when resending live photos by _file\\_id_), 0-1024 characters after entities parsing',
       },
       required: false,
     },
@@ -1409,7 +1409,7 @@ const sendLivePhoto: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Mode for parsing entities in the video caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details.',
+        markdown: 'Mode for parsing entities in the live photo caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details.',
       },
       required: false,
     },
@@ -1443,7 +1443,7 @@ const sendLivePhoto: ApiMethod = {
         type: 'bool',
       },
       description: {
-        markdown: 'Pass _True_ if the video needs to be covered with a spoiler animation',
+        markdown: 'Pass _True_ if the live photo needs to be covered with a spoiler animation',
       },
       required: false,
     },
@@ -1547,7 +1547,7 @@ const sendLivePhoto: ApiMethod = {
 const sendAudio: ApiMethod = {
   name: 'sendAudio',
   description: {
-    markdown: 'Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send audio files of up to 50 MB in size, this limit may be changed in the future.\n\nFor sending voice messages, use the [sendVoice](https://core.telegram.org/bots/api#sendvoice) method instead.',
+    markdown: 'Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send audio files of up to 50 MB in size; this limit may be changed in the future.\n\nFor sending voice messages, use the [sendVoice](https://core.telegram.org/bots/api#sendvoice) method instead.',
   },
   parameters: [
     {
@@ -1574,9 +1574,9 @@ const sendAudio: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query',
       },
-      required: true,
+      required: false,
     },
     {
       name: 'message_thread_id',
@@ -1719,7 +1719,7 @@ const sendAudio: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can be only uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
+        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can only be uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
       },
       required: false,
     },
@@ -1823,7 +1823,7 @@ const sendAudio: ApiMethod = {
 const sendDocument: ApiMethod = {
   name: 'sendDocument',
   description: {
-    markdown: 'Use this method to send general files. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send files of any type of up to 50 MB in size, this limit may be changed in the future.',
+    markdown: 'Use this method to send general files. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the future.',
   },
   parameters: [
     {
@@ -1850,9 +1850,9 @@ const sendDocument: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query',
       },
-      required: true,
+      required: false,
     },
     {
       name: 'message_thread_id',
@@ -1917,7 +1917,7 @@ const sendDocument: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can be only uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
+        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can only be uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
       },
       required: false,
     },
@@ -2079,7 +2079,7 @@ const sendDocument: ApiMethod = {
 const sendVideo: ApiMethod = {
   name: 'sendVideo',
   description: {
-    markdown: 'Use this method to send video files, Telegram clients support MPEG4 videos (other formats may be sent as [Document](https://core.telegram.org/bots/api#document)). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send video files of up to 50 MB in size, this limit may be changed in the future.',
+    markdown: 'Use this method to send video files; Telegram clients support MPEG4 videos (other formats may be sent as [Document](https://core.telegram.org/bots/api#document)). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send video files of up to 50 MB in size; this limit may be changed in the future.',
   },
   parameters: [
     {
@@ -2106,9 +2106,9 @@ const sendVideo: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query',
       },
-      required: true,
+      required: false,
     },
     {
       name: 'message_thread_id',
@@ -2203,7 +2203,7 @@ const sendVideo: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can be only uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
+        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can only be uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
       },
       required: false,
     },
@@ -2413,7 +2413,7 @@ const sendVideo: ApiMethod = {
 const sendAnimation: ApiMethod = {
   name: 'sendAnimation',
   description: {
-    markdown: 'Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send animation files of up to 50 MB in size, this limit may be changed in the future.',
+    markdown: 'Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send animation files of up to 50 MB in size; this limit may be changed in the future.',
   },
   parameters: [
     {
@@ -2440,9 +2440,9 @@ const sendAnimation: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query',
       },
-      required: true,
+      required: false,
     },
     {
       name: 'message_thread_id',
@@ -2537,7 +2537,7 @@ const sendAnimation: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can be only uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
+        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can only be uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
       },
       required: false,
     },
@@ -2547,7 +2547,7 @@ const sendAnimation: ApiMethod = {
         type: 'str',
       },
       description: {
-        markdown: 'Animation caption (may also be used when resending animation by _file\\_id_), 0-1024 characters after entities parsing',
+        markdown: 'Animation caption (may also be used when resending animations by _file\\_id_), 0-1024 characters after entities parsing',
       },
       required: false,
     },
@@ -2709,7 +2709,7 @@ const sendAnimation: ApiMethod = {
 const sendVoice: ApiMethod = {
   name: 'sendVoice',
   description: {
-    markdown: 'Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as [Audio](https://core.telegram.org/bots/api#audio) or [Document](https://core.telegram.org/bots/api#document)). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send voice messages of up to 50 MB in size, this limit may be changed in the future.',
+    markdown: 'Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as [Audio](https://core.telegram.org/bots/api#audio) or [Document](https://core.telegram.org/bots/api#document)). On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned. Bots can currently send voice messages of up to 50 MB in size; this limit may be changed in the future.',
   },
   parameters: [
     {
@@ -2736,9 +2736,9 @@ const sendVoice: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query',
       },
-      required: true,
+      required: false,
     },
     {
       name: 'message_thread_id',
@@ -2947,7 +2947,7 @@ const sendVoice: ApiMethod = {
 const sendVideoNote: ApiMethod = {
   name: 'sendVideoNote',
   description: {
-    markdown: 'Use this method to send a rounded square MPEG4 video of up to 1 minute long. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.',
+    markdown: 'Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.',
   },
   parameters: [
     {
@@ -2974,9 +2974,9 @@ const sendVideoNote: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query',
       },
-      required: true,
+      required: false,
     },
     {
       name: 'message_thread_id',
@@ -3061,7 +3061,7 @@ const sendVideoNote: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can be only uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
+        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can only be uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
       },
       required: false,
     },
@@ -3162,6 +3162,452 @@ const sendVideoNote: ApiMethod = {
   },
 }
 
+const sendWidget: ApiMethod = {
+  name: 'sendWidget',
+  description: {
+    markdown: 'Use this method to send a message with an [HTML widget](https://core.telegram.org/bots/widgets). Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can\'t be forwarded. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.',
+  },
+  parameters: [
+    {
+      name: 'chat_id',
+      type: {
+        type: 'union',
+        types: [
+          {
+            type: 'int32',
+          },
+          {
+            type: 'str',
+          },
+        ],
+      },
+      description: {
+        markdown: 'Unique identifier for the target chat or username of the target supergroup in the format `@username`',
+      },
+      required: true,
+    },
+    {
+      name: 'message_thread_id',
+      type: {
+        type: 'int32',
+      },
+      description: {
+        markdown: 'Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only',
+      },
+      required: false,
+    },
+    {
+      name: 'html',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level.',
+      },
+      required: true,
+    },
+    {
+      name: 'width',
+      type: {
+        type: 'int32',
+      },
+      description: {
+        markdown: 'Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble.',
+      },
+      required: false,
+    },
+    {
+      name: 'height',
+      type: {
+        type: 'int32',
+      },
+      description: {
+        markdown: 'Height of the widget in logical pixels; omit if the height of the widget isn\'t fixed. The height is clamped by the app to the range 50-600.',
+      },
+      required: false,
+    },
+    {
+      name: 'public_data',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Public data of the widget, 0-1024 bytes, which will be available wherever the widget is shown. If the widget is shared, then all messages with it will have the same public data.',
+      },
+      required: false,
+    },
+    {
+      name: 'chat_data',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Data of the widget, which is specific to the message, 0-1024 bytes',
+      },
+      required: false,
+    },
+    {
+      name: 'caption',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Widget caption, 0-1024 characters after entities parsing',
+      },
+      required: false,
+    },
+    {
+      name: 'parse_mode',
+      type: {
+        type: 'union',
+        types: [
+          {
+            type: 'str',
+            literal: 'HTML',
+          },
+          {
+            type: 'str',
+            literal: 'MarkdownV2',
+          },
+          {
+            type: 'str',
+            literal: 'Markdown',
+          },
+        ],
+      },
+      description: {
+        markdown: 'Mode for parsing entities in the widget caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details.',
+      },
+      required: false,
+    },
+    {
+      name: 'caption_entities',
+      type: {
+        type: 'array',
+        of: {
+          type: 'api-type',
+          name: 'MessageEntity',
+        },
+      },
+      description: {
+        markdown: 'An array of special entities that appear in the caption, which can be specified instead of _parse\\_mode_',
+      },
+      required: false,
+    },
+    {
+      name: 'show_caption_above_media',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ if the caption must be shown above the widget',
+      },
+      required: false,
+    },
+    {
+      name: 'allow_queries',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to allow the widget to send queries to the bot',
+      },
+      required: false,
+    },
+    {
+      name: 'is_shared',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to create a shared widget, which can be sent again using the method [sendSharedWidget](https://core.telegram.org/bots/api#sendsharedwidget)',
+      },
+      required: false,
+    },
+    {
+      name: 'disable_notification',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Sends the message [silently](https://telegram.org/blog/channels-2-0#silent-messages). Users will receive a notification with no sound.',
+      },
+      required: false,
+    },
+    {
+      name: 'protect_content',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Protects the contents of the sent message from forwarding and saving',
+      },
+      required: false,
+    },
+    {
+      name: 'allow_paid_broadcast',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to allow up to 1000 messages per second, ignoring [broadcasting limits](https://core.telegram.org/bots/faq#how-can-i-message-all-of-my-bot-39s-subscribers-at-once) for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot\'s balance.',
+      },
+      required: false,
+    },
+    {
+      name: 'message_effect_id',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Unique identifier of the message effect to be added to the message; for private chats only',
+      },
+      required: false,
+    },
+    {
+      name: 'reply_parameters',
+      type: {
+        type: 'api-type',
+        name: 'ReplyParameters',
+      },
+      description: {
+        markdown: 'Description of the message to reply to',
+      },
+      required: false,
+    },
+    {
+      name: 'reply_markup',
+      type: {
+        type: 'union',
+        types: [
+          {
+            type: 'api-type',
+            name: 'InlineKeyboardMarkup',
+          },
+          {
+            type: 'api-type',
+            name: 'ReplyKeyboardMarkup',
+          },
+          {
+            type: 'api-type',
+            name: 'ReplyKeyboardRemove',
+          },
+          {
+            type: 'api-type',
+            name: 'ForceReply',
+          },
+        ],
+      },
+      description: {
+        markdown: 'Additional interface options. An object for an [inline keyboard](https://core.telegram.org/bots/features#inline-keyboards), [custom reply keyboard](https://core.telegram.org/bots/features#keyboards), instructions to remove a reply keyboard or to force a reply from the user.',
+      },
+      required: false,
+    },
+  ],
+  returnType: {
+    type: 'api-type',
+    name: 'Message',
+  },
+}
+
+const sendSharedWidget: ApiMethod = {
+  name: 'sendSharedWidget',
+  description: {
+    markdown: 'Use this method to resend a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can\'t be forwarded. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.',
+  },
+  parameters: [
+    {
+      name: 'chat_id',
+      type: {
+        type: 'union',
+        types: [
+          {
+            type: 'int32',
+          },
+          {
+            type: 'str',
+          },
+        ],
+      },
+      description: {
+        markdown: 'Unique identifier for the target chat or username of the target supergroup in the format `@username`',
+      },
+      required: true,
+    },
+    {
+      name: 'message_thread_id',
+      type: {
+        type: 'int32',
+      },
+      description: {
+        markdown: 'Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only',
+      },
+      required: false,
+    },
+    {
+      name: 'widget_id',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Unique identifier of the shared widget',
+      },
+      required: true,
+    },
+    {
+      name: 'chat_data',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Data of the widget, which is specific to the message, 0-1024 bytes',
+      },
+      required: false,
+    },
+    {
+      name: 'caption',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Widget caption, 0-1024 characters after entities parsing',
+      },
+      required: false,
+    },
+    {
+      name: 'parse_mode',
+      type: {
+        type: 'union',
+        types: [
+          {
+            type: 'str',
+            literal: 'HTML',
+          },
+          {
+            type: 'str',
+            literal: 'MarkdownV2',
+          },
+          {
+            type: 'str',
+            literal: 'Markdown',
+          },
+        ],
+      },
+      description: {
+        markdown: 'Mode for parsing entities in the widget caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details.',
+      },
+      required: false,
+    },
+    {
+      name: 'caption_entities',
+      type: {
+        type: 'array',
+        of: {
+          type: 'api-type',
+          name: 'MessageEntity',
+        },
+      },
+      description: {
+        markdown: 'An array of special entities that appear in the caption, which can be specified instead of _parse\\_mode_',
+      },
+      required: false,
+    },
+    {
+      name: 'show_caption_above_media',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ if the caption must be shown above the widget',
+      },
+      required: false,
+    },
+    {
+      name: 'disable_notification',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Sends the message [silently](https://telegram.org/blog/channels-2-0#silent-messages). Users will receive a notification with no sound.',
+      },
+      required: false,
+    },
+    {
+      name: 'protect_content',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Protects the contents of the sent message from forwarding and saving',
+      },
+      required: false,
+    },
+    {
+      name: 'allow_paid_broadcast',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to allow up to 1000 messages per second, ignoring [broadcasting limits](https://core.telegram.org/bots/faq#how-can-i-message-all-of-my-bot-39s-subscribers-at-once) for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot\'s balance.',
+      },
+      required: false,
+    },
+    {
+      name: 'message_effect_id',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Unique identifier of the message effect to be added to the message; for private chats only',
+      },
+      required: false,
+    },
+    {
+      name: 'reply_parameters',
+      type: {
+        type: 'api-type',
+        name: 'ReplyParameters',
+      },
+      description: {
+        markdown: 'Description of the message to reply to',
+      },
+      required: false,
+    },
+    {
+      name: 'reply_markup',
+      type: {
+        type: 'union',
+        types: [
+          {
+            type: 'api-type',
+            name: 'InlineKeyboardMarkup',
+          },
+          {
+            type: 'api-type',
+            name: 'ReplyKeyboardMarkup',
+          },
+          {
+            type: 'api-type',
+            name: 'ReplyKeyboardRemove',
+          },
+          {
+            type: 'api-type',
+            name: 'ForceReply',
+          },
+        ],
+      },
+      description: {
+        markdown: 'Additional interface options. An object for an [inline keyboard](https://core.telegram.org/bots/features#inline-keyboards), [custom reply keyboard](https://core.telegram.org/bots/features#keyboards), instructions to remove a reply keyboard or to force a reply from the user.',
+      },
+      required: false,
+    },
+  ],
+  returnType: {
+    type: 'api-type',
+    name: 'Message',
+  },
+}
+
 const sendPaidMedia: ApiMethod = {
   name: 'sendPaidMedia',
   description: {
@@ -3192,7 +3638,7 @@ const sendPaidMedia: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat\'s balance. Otherwise, they will be credited to the bot\'s balance.',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat\'s balance. Otherwise, they will be credited to the bot\'s balance.',
       },
       required: true,
     },
@@ -3246,7 +3692,7 @@ const sendPaidMedia: ApiMethod = {
         type: 'str',
       },
       description: {
-        markdown: 'Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user, use it for your internal processes.',
+        markdown: 'Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user; use it for your internal processes.',
       },
       required: false,
     },
@@ -3398,7 +3844,7 @@ const sendPaidMedia: ApiMethod = {
 const sendMediaGroup: ApiMethod = {
   name: 'sendMediaGroup',
   description: {
-    markdown: 'Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can be only grouped in an album with messages of the same type. On success, an Array of [Message](https://core.telegram.org/bots/api#message) objects that were sent is returned.',
+    markdown: 'Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can only be grouped in an album with messages of the same type. On success, an Array of [Message](https://core.telegram.org/bots/api#message) objects that were sent is returned.',
   },
   parameters: [
     {
@@ -3425,7 +3871,7 @@ const sendMediaGroup: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`',
       },
       required: true,
     },
@@ -3548,7 +3994,7 @@ const sendMediaGroup: ApiMethod = {
 const sendLocation: ApiMethod = {
   name: 'sendLocation',
   description: {
-    markdown: 'Use this method to send point on the map. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.',
+    markdown: 'Use this method to send a point on the map. On success, the sent [Message](https://core.telegram.org/bots/api#message) is returned.',
   },
   parameters: [
     {
@@ -3575,9 +4021,9 @@ const sendLocation: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query',
       },
-      required: true,
+      required: false,
     },
     {
       name: 'message_thread_id',
@@ -3797,9 +4243,9 @@ const sendVenue: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query',
       },
-      required: true,
+      required: false,
     },
     {
       name: 'message_thread_id',
@@ -4039,9 +4485,9 @@ const sendContact: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query',
       },
-      required: true,
+      required: false,
     },
     {
       name: 'message_thread_id',
@@ -4241,7 +4687,7 @@ const sendPoll: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`. Polls can\'t be sent to channel direct messages chats.',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. Polls can\'t be sent to channel direct messages chats.',
       },
       required: true,
     },
@@ -4363,7 +4809,7 @@ const sendPoll: ApiMethod = {
         type: 'bool',
       },
       description: {
-        markdown: 'Pass _True_ if the poll allows to change chosen answer options, defaults to _False_ for quizzes and to _True_ for regular polls',
+        markdown: 'Pass _True_ if the poll allows changing the chosen answer options, defaults to _False_ for quizzes and to _True_ for regular polls',
       },
       required: false,
     },
@@ -4801,7 +5247,7 @@ const sendDice: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`',
       },
       required: true,
     },
@@ -5196,7 +5642,7 @@ const setMessageReaction: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`',
       },
       required: true,
     },
@@ -5433,7 +5879,7 @@ const banChatMember: ApiMethod = {
         type: 'int32',
       },
       description: {
-        markdown: 'Date when the user will be unbanned; Unix time. If user is banned for more than 366 days or less than 30 seconds from the current time they are considered to be banned forever. Applied for supergroups and channels only.',
+        markdown: 'Date when the user will be unbanned; Unix time. If the user is banned for more than 366 days or less than 30 seconds from the current time, they are considered to be banned forever. Applied for supergroups and channels only.',
       },
       required: false,
     },
@@ -5566,7 +6012,7 @@ const restrictChatMember: ApiMethod = {
         type: 'int32',
       },
       description: {
-        markdown: 'Date when restrictions will be lifted for the user; Unix time. If user is restricted for more than 366 days or less than 30 seconds from the current time, they are considered to be restricted forever.',
+        markdown: 'Date when restrictions will be lifted for the user; Unix time. If the user is restricted for more than 366 days or less than 30 seconds from the current time, they are considered to be restricted forever.',
       },
       required: false,
     },
@@ -5677,7 +6123,7 @@ const promoteChatMember: ApiMethod = {
         type: 'bool',
       },
       description: {
-        markdown: 'Pass _True_ if the administrator can change chat title, photo and other settings',
+        markdown: 'Pass _True_ if the administrator can change the chat title, photo and other settings',
       },
       required: false,
     },
@@ -5985,7 +6431,7 @@ const unbanChatSenderChat: ApiMethod = {
 const setChatPermissions: ApiMethod = {
   name: 'setChatPermissions',
   description: {
-    markdown: 'Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the _can\\_restrict\\_members_ administrator rights. Returns _True_ on success.',
+    markdown: 'Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the _can\\_restrict\\_members_ administrator right. Returns _True_ on success.',
   },
   parameters: [
     {
@@ -6067,7 +6513,7 @@ const exportChatInviteLink: ApiMethod = {
 const createChatInviteLink: ApiMethod = {
   name: 'createChatInviteLink',
   description: {
-    markdown: 'Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method [revokeChatInviteLink](https://core.telegram.org/bots/api#revokechatinvitelink). Returns the new invite link as [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.',
+    markdown: 'Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method [revokeChatInviteLink](https://core.telegram.org/bots/api#revokechatinvitelink). Returns the new invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.',
   },
   parameters: [
     {
@@ -6219,7 +6665,7 @@ const editChatInviteLink: ApiMethod = {
 const createChatSubscriptionInviteLink: ApiMethod = {
   name: 'createChatSubscriptionInviteLink',
   description: {
-    markdown: 'Use this method to create a [subscription invite link](https://telegram.org/blog/superchannels-star-reactions-subscriptions#star-subscriptions) for a channel chat. The bot must have the _can\\_invite\\_users_ administrator rights. The link can be edited using the method [editChatSubscriptionInviteLink](https://core.telegram.org/bots/api#editchatsubscriptioninvitelink) or revoked using the method [revokeChatInviteLink](https://core.telegram.org/bots/api#revokechatinvitelink). Returns the new invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.',
+    markdown: 'Use this method to create a [subscription invite link](https://telegram.org/blog/superchannels-star-reactions-subscriptions#star-subscriptions) for a channel chat. The bot must have the _can\\_invite\\_users_ administrator right. The link can be edited using the method [editChatSubscriptionInviteLink](https://core.telegram.org/bots/api#editchatsubscriptioninvitelink) or revoked using the method [revokeChatInviteLink](https://core.telegram.org/bots/api#revokechatinvitelink). Returns the new invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.',
   },
   parameters: [
     {
@@ -6281,7 +6727,7 @@ const createChatSubscriptionInviteLink: ApiMethod = {
 const editChatSubscriptionInviteLink: ApiMethod = {
   name: 'editChatSubscriptionInviteLink',
   description: {
-    markdown: 'Use this method to edit a subscription invite link created by the bot. The bot must have the _can\\_invite\\_users_ administrator rights. Returns the edited invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.',
+    markdown: 'Use this method to edit a subscription invite link created by the bot. The bot must have the _can\\_invite\\_users_ administrator right. Returns the edited invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.',
   },
   parameters: [
     {
@@ -6332,7 +6778,7 @@ const editChatSubscriptionInviteLink: ApiMethod = {
 const revokeChatInviteLink: ApiMethod = {
   name: 'revokeChatInviteLink',
   description: {
-    markdown: 'Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.',
+    markdown: 'Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as a [ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) object.',
   },
   parameters: [
     {
@@ -6992,6 +7438,18 @@ const getChatMember: ApiMethod = {
   },
 }
 
+const getChatShareThemeBackdrops: ApiMethod = {
+  name: 'getChatShareThemeBackdrops',
+  description: {
+    markdown: 'Use this method to get the list of backdrops, which can be used as the background of a theme of the screen for sharing a link to a user or a chat. Requires no parameters. Returns a [ChatShareThemeBackdrops](https://core.telegram.org/bots/api#chatsharethemebackdrops) object.',
+  },
+  parameters: [],
+  returnType: {
+    type: 'api-type',
+    name: 'ChatShareThemeBackdrops',
+  },
+}
+
 const getUserPersonalChatMessages: ApiMethod = {
   name: 'getUserPersonalChatMessages',
   description: {
@@ -7118,7 +7576,7 @@ const getForumTopicIconStickers: ApiMethod = {
 const createForumTopic: ApiMethod = {
   name: 'createForumTopic',
   description: {
-    markdown: 'Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator right. Returns information about the created topic as a [ForumTopic](https://core.telegram.org/bots/api#forumtopic) object.',
+    markdown: 'Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator right. In the case of a private chat, a link to the topic can be created in the format `https://t.me/<bot_username>/<message_thread_id>`; the link opens the topic only for the user. Returns information about the created topic as a [ForumTopic](https://core.telegram.org/bots/api#forumtopic) object.',
   },
   parameters: [
     {
@@ -7205,7 +7663,7 @@ const createForumTopic: ApiMethod = {
 const editForumTopic: ApiMethod = {
   name: 'editForumTopic',
   description: {
-    markdown: 'Use this method to edit name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator rights, unless it is the creator of the topic. Returns _True_ on success.',
+    markdown: 'Use this method to edit the name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator right, unless it is the creator of the topic. Returns _True_ on success.',
   },
   parameters: [
     {
@@ -7266,7 +7724,7 @@ const editForumTopic: ApiMethod = {
 const closeForumTopic: ApiMethod = {
   name: 'closeForumTopic',
   description: {
-    markdown: 'Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator rights, unless it is the creator of the topic. Returns _True_ on success.',
+    markdown: 'Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator right, unless it is the creator of the topic. Returns _True_ on success.',
   },
   parameters: [
     {
@@ -7307,7 +7765,7 @@ const closeForumTopic: ApiMethod = {
 const reopenForumTopic: ApiMethod = {
   name: 'reopenForumTopic',
   description: {
-    markdown: 'Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator rights, unless it is the creator of the topic. Returns _True_ on success.',
+    markdown: 'Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator right, unless it is the creator of the topic. Returns _True_ on success.',
   },
   parameters: [
     {
@@ -7348,7 +7806,7 @@ const reopenForumTopic: ApiMethod = {
 const deleteForumTopic: ApiMethod = {
   name: 'deleteForumTopic',
   description: {
-    markdown: 'Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the _can\\_delete\\_messages_ administrator rights. Returns _True_ on success.',
+    markdown: 'Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the _can\\_delete\\_messages_ administrator right. Returns _True_ on success.',
   },
   parameters: [
     {
@@ -7430,7 +7888,7 @@ const unpinAllForumTopicMessages: ApiMethod = {
 const editGeneralForumTopic: ApiMethod = {
   name: 'editGeneralForumTopic',
   description: {
-    markdown: 'Use this method to edit the name of the \'General\' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator rights. Returns _True_ on success.',
+    markdown: 'Use this method to edit the name of the \'General\' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator right. Returns _True_ on success.',
   },
   parameters: [
     {
@@ -7471,7 +7929,7 @@ const editGeneralForumTopic: ApiMethod = {
 const closeGeneralForumTopic: ApiMethod = {
   name: 'closeGeneralForumTopic',
   description: {
-    markdown: 'Use this method to close an open \'General\' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator rights. Returns _True_ on success.',
+    markdown: 'Use this method to close an open \'General\' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator right. Returns _True_ on success.',
   },
   parameters: [
     {
@@ -7502,7 +7960,7 @@ const closeGeneralForumTopic: ApiMethod = {
 const reopenGeneralForumTopic: ApiMethod = {
   name: 'reopenGeneralForumTopic',
   description: {
-    markdown: 'Use this method to reopen a closed \'General\' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator rights. The topic will be automatically unhidden if it was hidden. Returns _True_ on success.',
+    markdown: 'Use this method to reopen a closed \'General\' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator right. The topic will be automatically unhidden if it was hidden. Returns _True_ on success.',
   },
   parameters: [
     {
@@ -7533,7 +7991,7 @@ const reopenGeneralForumTopic: ApiMethod = {
 const hideGeneralForumTopic: ApiMethod = {
   name: 'hideGeneralForumTopic',
   description: {
-    markdown: 'Use this method to hide the \'General\' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator rights. The topic will be automatically closed if it was open. Returns _True_ on success.',
+    markdown: 'Use this method to hide the \'General\' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator right. The topic will be automatically closed if it was open. Returns _True_ on success.',
   },
   parameters: [
     {
@@ -7564,7 +8022,7 @@ const hideGeneralForumTopic: ApiMethod = {
 const unhideGeneralForumTopic: ApiMethod = {
   name: 'unhideGeneralForumTopic',
   description: {
-    markdown: 'Use this method to unhide the \'General\' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator rights. Returns _True_ on success.',
+    markdown: 'Use this method to unhide the \'General\' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can\\_manage\\_topics_ administrator right. Returns _True_ on success.',
   },
   parameters: [
     {
@@ -7626,7 +8084,7 @@ const unpinAllGeneralForumTopicMessages: ApiMethod = {
 const answerCallbackQuery: ApiMethod = {
   name: 'answerCallbackQuery',
   description: {
-    markdown: 'Use this method to send answers to callback queries sent from [inline keyboards](https://core.telegram.org/bots/features#inline-keyboards). The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, _True_ is returned.\n\n> Alternatively, the user can be redirected to the specified Game URL. For this option to work, you must first create a game for your bot via [@BotFather](https://t.me/botfather) and accept the terms. Otherwise, you may use links like `t.me/your_bot?start=XXXX` that open your bot with a parameter.',
+    markdown: 'Use this method to send answers to callback queries sent from [inline keyboards](https://core.telegram.org/bots/features#inline-keyboards) or [rich messages](https://core.telegram.org/bots/api#richmessage). The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, _True_ is returned.\n\n> Alternatively, the user can be redirected to the specified Game URL. For this option to work, you must first create a game for your bot via [@BotFather](https://t.me/botfather) and accept the terms. Otherwise, you may use links like `t.me/your_bot?start=XXXX` that open your bot with a parameter.',
   },
   parameters: [
     {
@@ -7676,6 +8134,39 @@ const answerCallbackQuery: ApiMethod = {
       },
       description: {
         markdown: 'The maximum amount of time in seconds that the result of the callback query may be cached client-side. Defaults to 0.',
+      },
+      required: false,
+    },
+  ],
+  returnType: {
+    type: 'bool',
+    literal: true,
+  },
+}
+
+const answerWidgetQuery: ApiMethod = {
+  name: 'answerWidgetQuery',
+  description: {
+    markdown: 'Use this method to send an answer to a query from a widget. The query must be answered within 15 seconds. The answer is received only by the widget that sent the query and doesn\'t change data of the widget; use [editMessageWidgetData](https://core.telegram.org/bots/api#editmessagewidgetdata) or [editSharedWidgetData](https://core.telegram.org/bots/api#editsharedwidgetdata) to change it. On success, _True_ is returned.',
+  },
+  parameters: [
+    {
+      name: 'widget_query_id',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Unique identifier for the query to be answered',
+      },
+      required: true,
+    },
+    {
+      name: 'data',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Data to be returned to the widget, 0-1024 bytes',
       },
       required: false,
     },
@@ -7887,6 +8378,205 @@ const setManagedBotAccessSettings: ApiMethod = {
       },
       description: {
         markdown: 'An array of up to 10 identifiers of users who will have access to the bot in addition to its owner. Ignored if _is\\_access\\_restricted_ is _False_.',
+      },
+      required: false,
+    },
+  ],
+  returnType: {
+    type: 'bool',
+    literal: true,
+  },
+}
+
+const setMySettings: ApiMethod = {
+  name: 'setMySettings',
+  description: {
+    markdown: 'Use this method to change the settings of the bot. Settings that aren\'t specified remain unchanged. Returns _True_ on success.',
+  },
+  parameters: [
+    {
+      name: 'supports_inline_queries',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to enable [inline mode](https://core.telegram.org/bots/api#inline-mode) for the bot or _False_ to disable it',
+      },
+      required: false,
+    },
+    {
+      name: 'inline_query_placeholder',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'New placeholder for inline queries, which is shown in the input field after the bot\'s username. Pass an empty string to use the default placeholder.',
+      },
+      required: false,
+    },
+    {
+      name: 'needs_inline_query_location',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to request the location of the user with every inline query to the bot or _False_ to stop requesting it',
+      },
+      required: false,
+    },
+    {
+      name: 'inline_feedback_share_denominator',
+      type: {
+        type: 'union',
+        types: [
+          {
+            type: 'int32',
+            literal: 1,
+          },
+          {
+            type: 'int32',
+            literal: 10,
+          },
+          {
+            type: 'int32',
+            literal: 100,
+          },
+          {
+            type: 'int32',
+            literal: 1000,
+          },
+          {
+            type: 'int32',
+            literal: 0,
+          },
+        ],
+      },
+      description: {
+        markdown: 'Denominator of the share of [chosen inline results](https://core.telegram.org/bots/api#choseninlineresult) received by the bot; the bot receives 1 out of _inline\\_feedback\\_share\\_denominator_ chosen results. Must be one of 1, 10, 100, or 1000. Pass 0 to stop receiving chosen inline results.',
+      },
+      required: false,
+    },
+    {
+      name: 'can_join_groups',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to allow adding the bot to groups or _False_ to disallow it',
+      },
+      required: false,
+    },
+    {
+      name: 'can_read_all_group_messages',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to disable [privacy mode](https://core.telegram.org/bots/features#privacy-mode) for the bot or _False_ to enable it',
+      },
+      required: false,
+    },
+    {
+      name: 'can_connect_to_business',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to allow connecting the bot to user accounts to manage them or _False_ to disallow it',
+      },
+      required: false,
+    },
+    {
+      name: 'can_manage_bots',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to allow creating other bots that will be controlled by the bot or _False_ to disallow it',
+      },
+      required: false,
+    },
+    {
+      name: 'supports_guest_queries',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to allow guest queries to the bot from chats it isn\'t a member of or _False_ to disallow them',
+      },
+      required: false,
+    },
+    {
+      name: 'supports_join_request_queries',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to allow assigning the bot to process join request queries or _False_ to disallow it',
+      },
+      required: false,
+    },
+    {
+      name: 'has_topics_enabled',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to enable forum topic mode in private chats with the bot or _False_ to disable it',
+      },
+      required: false,
+    },
+    {
+      name: 'allows_users_to_create_topics',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to allow users to create and delete topics in private chats with the bot or _False_ to disallow it',
+      },
+      required: false,
+    },
+    {
+      name: 'has_topic_sidebar',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to show topics in private chats with the bot in a sidebar or _False_ to stop showing them in a sidebar',
+      },
+      required: false,
+    },
+    {
+      name: 'can_communicate_with_bots',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to allow the bot to communicate with other bots in groups, private chats, and through business accounts or _False_ to disallow it',
+      },
+      required: false,
+    },
+    {
+      name: 'callback_query_mode',
+      type: {
+        type: 'union',
+        types: [
+          {
+            type: 'str',
+            literal: 'default',
+          },
+          {
+            type: 'str',
+            literal: 'auto',
+          },
+          {
+            type: 'str',
+            literal: 'inline',
+          },
+        ],
+      },
+      description: {
+        markdown: 'Mode in which the bot receives [callback queries](https://core.telegram.org/bots/api#callbackquery) from buttons in messages sent by the bot. Must be one of “default” (the field _message_ is always used and contains an [InaccessibleMessage](https://core.telegram.org/bots/api#inaccessiblemessage) if the message is inaccessible to the bot), “auto” (the field _inline\\_message\\_id_ is used instead of the field _message_ if the message is inaccessible to the bot; the field _message_ can still contain an inaccessible message if the message has just been deleted), or “inline” (the field _inline\\_message\\_id_ is always used instead of the field _message_).',
       },
       required: false,
     },
@@ -8323,7 +9013,7 @@ const getMyDefaultAdministratorRights: ApiMethod = {
         type: 'bool',
       },
       description: {
-        markdown: 'Pass _True_ to get default administrator rights of the bot in channels. Otherwise, default administrator rights of the bot for groups and supergroups will be returned.',
+        markdown: 'Pass _True_ to get the default administrator rights of the bot in channels. Otherwise, the default administrator rights of the bot for groups and supergroups will be returned.',
       },
       required: false,
     },
@@ -8376,7 +9066,7 @@ const sendGift: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Required if _user\\_id_ is not specified. Unique identifier for the chat or username of the channel (in the format `@username`) that will receive the gift.',
+        markdown: 'Required if _user\\_id_ is not specified. Unique identifier for the chat that will receive the gift or username of the channel in the format `@username`.',
       },
       required: false,
     },
@@ -8600,6 +9290,44 @@ const verifyUser: ApiMethod = {
       },
       required: false,
     },
+    {
+      name: 'custom_description_parse_mode',
+      type: {
+        type: 'union',
+        types: [
+          {
+            type: 'str',
+            literal: 'HTML',
+          },
+          {
+            type: 'str',
+            literal: 'MarkdownV2',
+          },
+          {
+            type: 'str',
+            literal: 'Markdown',
+          },
+        ],
+      },
+      description: {
+        markdown: 'Mode for parsing entities in the custom description. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. Only “text\\_link” entities are supported.',
+      },
+      required: false,
+    },
+    {
+      name: 'custom_description_entities',
+      type: {
+        type: 'array',
+        of: {
+          type: 'api-type',
+          name: 'MessageEntity',
+        },
+      },
+      description: {
+        markdown: 'An array of special entities that appear in the custom description, which can be specified instead of _custom\\_description\\_parse\\_mode_. Only “text\\_link” entities are supported.',
+      },
+      required: false,
+    },
   ],
   returnType: {
     type: 'bool',
@@ -8627,7 +9355,7 @@ const verifyChat: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`. Channel direct messages chats can\'t be verified.',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. Channel direct messages chats can\'t be verified.',
       },
       required: true,
     },
@@ -8638,6 +9366,44 @@ const verifyChat: ApiMethod = {
       },
       description: {
         markdown: 'Custom description for the verification; 0-70 characters. Must be empty if the organization isn\'t allowed to provide a custom verification description.',
+      },
+      required: false,
+    },
+    {
+      name: 'custom_description_parse_mode',
+      type: {
+        type: 'union',
+        types: [
+          {
+            type: 'str',
+            literal: 'HTML',
+          },
+          {
+            type: 'str',
+            literal: 'MarkdownV2',
+          },
+          {
+            type: 'str',
+            literal: 'Markdown',
+          },
+        ],
+      },
+      description: {
+        markdown: 'Mode for parsing entities in the custom description. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details. Only “text\\_link” entities are supported.',
+      },
+      required: false,
+    },
+    {
+      name: 'custom_description_entities',
+      type: {
+        type: 'array',
+        of: {
+          type: 'api-type',
+          name: 'MessageEntity',
+        },
+      },
+      description: {
+        markdown: 'An array of special entities that appear in the custom description, which can be specified instead of _custom\\_description\\_parse\\_mode_. Only “text\\_link” entities are supported.',
       },
       required: false,
     },
@@ -8691,7 +9457,7 @@ const removeChatVerification: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`',
       },
       required: true,
     },
@@ -8705,7 +9471,7 @@ const removeChatVerification: ApiMethod = {
 const readBusinessMessage: ApiMethod = {
   name: 'readBusinessMessage',
   description: {
-    markdown: 'Marks incoming message as read on behalf of a business account. Requires the _can\\_read\\_messages_ business bot right. Returns _True_ on success.',
+    markdown: 'Marks an incoming message as read on behalf of a business account. Requires the _can\\_read\\_messages_ business bot right. Returns _True_ on success.',
   },
   parameters: [
     {
@@ -8748,7 +9514,7 @@ const readBusinessMessage: ApiMethod = {
 const deleteBusinessMessages: ApiMethod = {
   name: 'deleteBusinessMessages',
   description: {
-    markdown: 'Delete messages on behalf of a business account. Requires the _can\\_delete\\_sent\\_messages_ business bot right to delete messages sent by the bot itself, or the _can\\_delete\\_all\\_messages_ business bot right to delete any message. Returns _True_ on success.',
+    markdown: 'Deletes messages on behalf of a business account. Requires the _can\\_delete\\_sent\\_messages_ business bot right to delete messages sent by the bot itself, or the _can\\_delete\\_all\\_messages_ business bot right to delete any message. Returns _True_ on success.',
   },
   parameters: [
     {
@@ -8784,7 +9550,7 @@ const deleteBusinessMessages: ApiMethod = {
 const setBusinessAccountName: ApiMethod = {
   name: 'setBusinessAccountName',
   description: {
-    markdown: 'Changes the first and last name of a managed business account. Requires the _can\\_change\\_name_ business bot right. Returns _True_ on success.',
+    markdown: 'Changes the first and last name of a managed business account. Requires the _can\\_edit\\_name_ business bot right. Returns _True_ on success.',
   },
   parameters: [
     {
@@ -8827,7 +9593,7 @@ const setBusinessAccountName: ApiMethod = {
 const setBusinessAccountUsername: ApiMethod = {
   name: 'setBusinessAccountUsername',
   description: {
-    markdown: 'Changes the username of a managed business account. Requires the _can\\_change\\_username_ business bot right. Returns _True_ on success.',
+    markdown: 'Changes the username of a managed business account. Requires the _can\\_edit\\_username_ business bot right. Returns _True_ on success.',
   },
   parameters: [
     {
@@ -8860,7 +9626,7 @@ const setBusinessAccountUsername: ApiMethod = {
 const setBusinessAccountBio: ApiMethod = {
   name: 'setBusinessAccountBio',
   description: {
-    markdown: 'Changes the bio of a managed business account. Requires the _can\\_change\\_bio_ business bot right. Returns _True_ on success.',
+    markdown: 'Changes the bio of a managed business account. Requires the _can\\_edit\\_bio_ business bot right. Returns _True_ on success.',
   },
   parameters: [
     {
@@ -9169,7 +9935,7 @@ const getBusinessAccountGifts: ApiMethod = {
         type: 'str',
       },
       description: {
-        markdown: 'Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results',
+        markdown: 'Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results',
       },
       required: false,
     },
@@ -9424,6 +10190,29 @@ const getChatGifts: ApiMethod = {
   },
 }
 
+const getUniqueGift: ApiMethod = {
+  name: 'getUniqueGift',
+  description: {
+    markdown: 'Use this method to get information about a unique gift by its name. Returns a [UniqueGift](https://core.telegram.org/bots/api#uniquegift) object on success.',
+  },
+  parameters: [
+    {
+      name: 'name',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Unique name of the gift',
+      },
+      required: true,
+    },
+  ],
+  returnType: {
+    type: 'api-type',
+    name: 'UniqueGift',
+  },
+}
+
 const convertGiftToStars: ApiMethod = {
   name: 'convertGiftToStars',
   description: {
@@ -9499,7 +10288,7 @@ const upgradeGift: ApiMethod = {
         type: 'int32',
       },
       description: {
-        markdown: 'The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If `gift.prepaid_upgrade_star_count > 0`, then pass 0, otherwise, the _can\\_transfer\\_stars_ business bot right is required and `gift.upgrade_star_count` must be passed.',
+        markdown: 'The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If `gift.prepaid_upgrade_star_count > 0`, then pass 0; otherwise, the _can\\_transfer\\_stars_ business bot right is required and `gift.upgrade_star_count` must be passed.',
       },
       required: false,
     },
@@ -9513,7 +10302,7 @@ const upgradeGift: ApiMethod = {
 const transferGift: ApiMethod = {
   name: 'transferGift',
   description: {
-    markdown: 'Transfers an owned unique gift to another user. Requires the _can\\_transfer\\_and\\_upgrade\\_gifts_ business bot right. Requires _can\\_transfer\\_stars_ business bot right if the transfer is paid. Returns _True_ on success.',
+    markdown: 'Transfers an owned unique gift to another user. Requires the _can\\_transfer\\_and\\_upgrade\\_gifts_ business bot right. Requires the _can\\_transfer\\_stars_ business bot right if the transfer is paid. Returns _True_ on success.',
   },
   parameters: [
     {
@@ -9532,7 +10321,7 @@ const transferGift: ApiMethod = {
         type: 'str',
       },
       description: {
-        markdown: 'Unique identifier of the regular gift that should be transferred',
+        markdown: 'Unique identifier of the unique gift that should be transferred',
       },
       required: true,
     },
@@ -9542,7 +10331,7 @@ const transferGift: ApiMethod = {
         type: 'int32',
       },
       description: {
-        markdown: 'Unique identifier of the chat which will own the gift. The chat must be active in the last 24 hours.',
+        markdown: 'Unique identifier of the chat which will own the gift. The chat must have been active in the last 24 hours.',
       },
       required: true,
     },
@@ -9555,6 +10344,39 @@ const transferGift: ApiMethod = {
         markdown: 'The amount of Telegram Stars that will be paid for the transfer from the business account balance. If positive, then the _can\\_transfer\\_stars_ business bot right is required.',
       },
       required: false,
+    },
+  ],
+  returnType: {
+    type: 'bool',
+    literal: true,
+  },
+}
+
+const deleteBusinessAccountGift: ApiMethod = {
+  name: 'deleteBusinessAccountGift',
+  description: {
+    markdown: 'Deletes a regular gift owned by a managed business account without receiving Telegram Stars for it. Requires the _can\\_convert\\_gifts\\_to\\_stars_ business bot right. The gift can be deleted only if it isn\'t limited (the field _total\\_count_ of the [Gift](https://core.telegram.org/bots/api#gift) is omitted) and wasn\'t refunded. Returns _True_ on success.',
+  },
+  parameters: [
+    {
+      name: 'business_connection_id',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Unique identifier of the business connection',
+      },
+      required: true,
+    },
+    {
+      name: 'owned_gift_id',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Unique identifier of the regular gift that should be deleted',
+      },
+      required: true,
     },
   ],
   returnType: {
@@ -10082,7 +10904,7 @@ const savePreparedKeyboardButton: ApiMethod = {
 const editMessageText: ApiMethod = {
   name: 'editMessageText',
   description: {
-    markdown: 'Use this method to edit text, rich and [game](https://core.telegram.org/bots/api#games) messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.',
+    markdown: 'Use this method to edit text, rich and [game](https://core.telegram.org/bots/api#games) messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.',
   },
   parameters: [
     {
@@ -10109,7 +10931,7 @@ const editMessageText: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Required if _inline\\_message\\_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`.',
+        markdown: 'Required if _inline\\_message\\_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`.',
       },
       required: false,
     },
@@ -10199,7 +11021,7 @@ const editMessageText: ApiMethod = {
         name: 'InputRichMessage',
       },
       description: {
-        markdown: 'New rich content of the message; required if _text_ isn\'t specified. Direct upload of new files and explicit upload of files by a URL isn\'t supported when an inline message is edited.',
+        markdown: 'New rich content of the message; required if _text_ isn\'t specified. Direct upload of new files and explicit upload of files by a URL aren\'t supported when an inline message is edited.',
       },
       required: false,
     },
@@ -10233,7 +11055,7 @@ const editMessageText: ApiMethod = {
 const editMessageCaption: ApiMethod = {
   name: 'editMessageCaption',
   description: {
-    markdown: 'Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.',
+    markdown: 'Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.',
   },
   parameters: [
     {
@@ -10260,7 +11082,7 @@ const editMessageCaption: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Required if _inline\\_message\\_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`.',
+        markdown: 'Required if _inline\\_message\\_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`.',
       },
       required: false,
     },
@@ -10338,7 +11160,7 @@ const editMessageCaption: ApiMethod = {
         type: 'bool',
       },
       description: {
-        markdown: 'Pass _True_ if the caption must be shown above the message media. Supported only for animation, photo and video messages.',
+        markdown: 'Pass _True_ if the caption must be shown above the message media. Supported only for animation, live photo, paid media, photo, video and widget messages.',
       },
       required: false,
     },
@@ -10372,7 +11194,7 @@ const editMessageCaption: ApiMethod = {
 const editMessageMedia: ApiMethod = {
   name: 'editMessageMedia',
   description: {
-    markdown: 'Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with a media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can\'t be uploaded; use a previously uploaded file via its file\\_id or specify a URL. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.',
+    markdown: 'Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can\'t be uploaded; use a previously uploaded file via its file\\_id or specify a URL. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.',
   },
   parameters: [
     {
@@ -10399,7 +11221,7 @@ const editMessageMedia: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Required if _inline\\_message\\_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`.',
+        markdown: 'Required if _inline\\_message\\_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`.',
       },
       required: false,
     },
@@ -10464,7 +11286,7 @@ const editMessageMedia: ApiMethod = {
 const editMessageLiveLocation: ApiMethod = {
   name: 'editMessageLiveLocation',
   description: {
-    markdown: 'Use this method to edit live location messages. A location can be edited until its _live\\_period_ expires or editing is explicitly disabled by a call to [stopMessageLiveLocation](https://core.telegram.org/bots/api#stopmessagelivelocation). On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise _True_ is returned.',
+    markdown: 'Use this method to edit live location messages. A location can be edited until its _live\\_period_ expires or editing is explicitly disabled by a call to [stopMessageLiveLocation](https://core.telegram.org/bots/api#stopmessagelivelocation). On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, _True_ is returned.',
   },
   parameters: [
     {
@@ -10491,7 +11313,7 @@ const editMessageLiveLocation: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Required if _inline\\_message\\_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`.',
+        markdown: 'Required if _inline\\_message\\_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`.',
       },
       required: false,
     },
@@ -10605,7 +11427,7 @@ const editMessageLiveLocation: ApiMethod = {
 const stopMessageLiveLocation: ApiMethod = {
   name: 'stopMessageLiveLocation',
   description: {
-    markdown: 'Use this method to stop updating a live location message before _live\\_period_ expires. On success, if the message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise _True_ is returned.',
+    markdown: 'Use this method to stop updating a live location message before _live\\_period_ expires. On success, if the message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, _True_ is returned.',
   },
   parameters: [
     {
@@ -10632,7 +11454,7 @@ const stopMessageLiveLocation: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Required if _inline\\_message\\_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`.',
+        markdown: 'Required if _inline\\_message\\_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`.',
       },
       required: false,
     },
@@ -10695,7 +11517,7 @@ const editMessageChecklist: ApiMethod = {
         type: 'str',
       },
       description: {
-        markdown: 'Unique identifier of the business connection on behalf of which the message will be sent',
+        markdown: 'Unique identifier of the business connection on behalf of which the message to be edited was sent',
       },
       required: true,
     },
@@ -10756,10 +11578,124 @@ const editMessageChecklist: ApiMethod = {
   },
 }
 
+const editMessageWidgetData: ApiMethod = {
+  name: 'editMessageWidgetData',
+  description: {
+    markdown: 'Use this method to edit data of a widget in a message sent by the bot or via the bot (for inline bots). Public data of a shared widget can be changed at most once per second. On success, _True_ is returned.',
+  },
+  parameters: [
+    {
+      name: 'chat_id',
+      type: {
+        type: 'union',
+        types: [
+          {
+            type: 'int32',
+          },
+          {
+            type: 'str',
+          },
+        ],
+      },
+      description: {
+        markdown: 'Required if _inline\\_message\\_id_ is not specified. Unique identifier for the target chat or username of the target supergroup in the format `@username`.',
+      },
+      required: false,
+    },
+    {
+      name: 'message_id',
+      type: {
+        type: 'int32',
+      },
+      description: {
+        markdown: 'Required if _inline\\_message\\_id_ is not specified. Identifier of the message with the widget.',
+      },
+      required: false,
+    },
+    {
+      name: 'inline_message_id',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Required if _chat\\_id_ and _message\\_id_ are not specified. Identifier of the inline message.',
+      },
+      required: false,
+    },
+    {
+      name: 'public_data',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'New public data of the widget, 0-1024 bytes; pass an empty string to remove the public data. If omitted, then the public data isn\'t changed.',
+      },
+      required: false,
+    },
+    {
+      name: 'chat_data',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'New data of the widget, which is specific to the message, 0-1024 bytes; pass an empty string to remove the data. If omitted, then the data isn\'t changed.',
+      },
+      required: false,
+    },
+  ],
+  returnType: {
+    type: 'bool',
+    literal: true,
+  },
+}
+
+const editSharedWidgetData: ApiMethod = {
+  name: 'editSharedWidgetData',
+  description: {
+    markdown: 'Use this method to edit public data of a shared widget created by the bot. A shared widget can be edited at most once per second. On success, _True_ is returned.',
+  },
+  parameters: [
+    {
+      name: 'widget_id',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Unique identifier of the shared widget',
+      },
+      required: true,
+    },
+    {
+      name: 'public_data',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'New public data of the widget, 0-1024 bytes; pass an empty string to remove the public data',
+      },
+      required: true,
+    },
+    {
+      name: 'cache_time',
+      type: {
+        type: 'int32',
+      },
+      description: {
+        markdown: 'The maximum amount of time in seconds that the public data of the widget may be cached client-side; 5-3600. If omitted, then the current value is kept, which is 30 by default.',
+      },
+      required: false,
+    },
+  ],
+  returnType: {
+    type: 'bool',
+    literal: true,
+  },
+}
+
 const editMessageReplyMarkup: ApiMethod = {
   name: 'editMessageReplyMarkup',
   description: {
-    markdown: 'Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.',
+    markdown: 'Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.',
   },
   parameters: [
     {
@@ -10786,7 +11722,7 @@ const editMessageReplyMarkup: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Required if _inline\\_message\\_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`.',
+        markdown: 'Required if _inline\\_message\\_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`.',
       },
       required: false,
     },
@@ -10867,7 +11803,7 @@ const stopPoll: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`',
       },
       required: true,
     },
@@ -11202,7 +12138,7 @@ const editEphemeralMessageCaption: ApiMethod = {
         type: 'bool',
       },
       description: {
-        markdown: 'Pass _True_ if the caption must be shown above the message media. Supported only for animation, photo and video messages.',
+        markdown: 'Pass _True_ if the caption must be shown above the message media. Supported only for animation, live photo, photo and video messages.',
       },
       required: false,
     },
@@ -11318,7 +12254,7 @@ const approveSuggestedPost: ApiMethod = {
         type: 'int32',
       },
       description: {
-        markdown: 'Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must be not more than 2678400 seconds (30 days) in the future.',
+        markdown: 'Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must not be more than 2678400 seconds (30 days) in the future.',
       },
       required: false,
     },
@@ -11375,7 +12311,7 @@ const declineSuggestedPost: ApiMethod = {
 const deleteMessage: ApiMethod = {
   name: 'deleteMessage',
   description: {
-    markdown: 'Use this method to delete a message, including service messages, with the following limitations:\n\n\\- A message can only be deleted if it was sent less than 48 hours ago.\n\n\\- Service messages about a supergroup, channel, or forum topic creation can\'t be deleted.\n\n\\- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.\n\n\\- Bots can delete outgoing messages in private chats, groups, and supergroups.\n\n\\- Bots can delete incoming messages in private chats.\n\n\\- Bots granted _can\\_post\\_messages_ permissions can delete outgoing messages in channels.\n\n\\- If the bot is an administrator of a group, it can delete any message there.\n\n\\- If the bot has _can\\_delete\\_messages_ administrator right in a supergroup or a channel, it can delete any message there.\n\n\\- If the bot has _can\\_manage\\_direct\\_messages_ administrator right in a channel, it can delete any message in the corresponding direct messages chat.\n\nReturns _True_ on success.',
+    markdown: 'Use this method to delete a message, including service messages, with the following limitations:\n\n\\- A message can only be deleted if it was sent less than 48 hours ago.\n\n\\- Service messages about a supergroup, channel, or forum topic creation can\'t be deleted.\n\n\\- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.\n\n\\- Bots can delete outgoing messages in private chats, groups, and supergroups.\n\n\\- Bots can delete incoming messages in private chats.\n\n\\- Bots granted _can\\_post\\_messages_ permissions can delete outgoing messages in channels.\n\n\\- If the bot is an administrator of a group, it can delete any message there.\n\n\\- If the bot has the _can\\_delete\\_messages_ administrator right in a supergroup or a channel, it can delete any message there.\n\n\\- If the bot has the _can\\_manage\\_direct\\_messages_ administrator right in a channel, it can delete any message in the corresponding direct messages chat.\n\nReturns _True_ on success.',
   },
   parameters: [
     {
@@ -11392,7 +12328,7 @@ const deleteMessage: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`',
       },
       required: true,
     },
@@ -11433,7 +12369,7 @@ const deleteMessages: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`',
       },
       required: true,
     },
@@ -11650,9 +12586,9 @@ const sendSticker: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query',
       },
-      required: true,
+      required: false,
     },
     {
       name: 'message_thread_id',
@@ -12225,7 +13161,7 @@ const setStickerKeywords: ApiMethod = {
         },
       },
       description: {
-        markdown: 'An array of 0-20 search keywords for the sticker with total length of up to 64 characters',
+        markdown: 'An array of 0-20 search keywords for the sticker with a total length of up to 64 characters',
       },
       required: false,
     },
@@ -12446,7 +13382,7 @@ const sendRichMessage: ApiMethod = {
         type: 'str',
       },
       description: {
-        markdown: 'Unique identifier of the business connection on behalf of which the message will be sent. Bot can send rich messages on behalf of a business account only if the corresponding user can send rich messages.',
+        markdown: 'Unique identifier of the business connection on behalf of which the message will be sent. The bot can send rich messages on behalf of a business account only if the corresponding user can send rich messages.',
       },
       required: false,
     },
@@ -12464,9 +13400,9 @@ const sendRichMessage: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query',
       },
-      required: true,
+      required: false,
     },
     {
       name: 'message_thread_id',
@@ -12650,7 +13586,7 @@ const sendRichMessageDraft: ApiMethod = {
         name: 'InputRichMessage',
       },
       description: {
-        markdown: 'The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL isn\'t supported.',
+        markdown: 'The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL aren\'t supported.',
       },
       required: true,
     },
@@ -12779,7 +13715,7 @@ const sendInvoice: ApiMethod = {
         ],
       },
       description: {
-        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`',
+        markdown: 'Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`',
       },
       required: true,
     },
@@ -12829,7 +13765,7 @@ const sendInvoice: ApiMethod = {
         type: 'str',
       },
       description: {
-        markdown: 'Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes.',
+        markdown: 'Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.',
       },
       required: true,
     },
@@ -12873,7 +13809,7 @@ const sendInvoice: ApiMethod = {
         type: 'int32',
       },
       description: {
-        markdown: 'The maximum accepted amount for tips in the _smallest units_ of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the _exp_ parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90).',
+        markdown: 'The maximum accepted amount for tips in the _smallest units_ of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the _exp_ parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90).',
       },
       required: false,
     },
@@ -12886,7 +13822,7 @@ const sendInvoice: ApiMethod = {
         },
       },
       description: {
-        markdown: 'An array of suggested amounts of tips in the _smallest units_ of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed _max\\_tip\\_amount_.',
+        markdown: 'An array of suggested amounts of tips in the _smallest units_ of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed _max\\_tip\\_amount_.',
       },
       required: false,
     },
@@ -12906,7 +13842,7 @@ const sendInvoice: ApiMethod = {
         type: 'str',
       },
       description: {
-        markdown: 'JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of required fields should be provided by the payment provider.',
+        markdown: 'JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.',
       },
       required: false,
     },
@@ -13142,7 +14078,7 @@ const createInvoiceLink: ApiMethod = {
         type: 'str',
       },
       description: {
-        markdown: 'Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes.',
+        markdown: 'Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.',
       },
       required: true,
     },
@@ -13187,7 +14123,7 @@ const createInvoiceLink: ApiMethod = {
         literal: 2592000,
       },
       description: {
-        markdown: 'The number of seconds the subscription will be active for before the next payment. The currency must be set to “XTR” (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must no exceed 10000 Telegram Stars.',
+        markdown: 'The number of seconds the subscription will be active for before the next payment. The currency must be set to “XTR” (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must not exceed 10000 Telegram Stars.',
       },
       required: false,
     },
@@ -13197,7 +14133,7 @@ const createInvoiceLink: ApiMethod = {
         type: 'int32',
       },
       description: {
-        markdown: 'The maximum accepted amount for tips in the _smallest units_ of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the _exp_ parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90).',
+        markdown: 'The maximum accepted amount for tips in the _smallest units_ of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the _exp_ parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90).',
       },
       required: false,
     },
@@ -13210,7 +14146,7 @@ const createInvoiceLink: ApiMethod = {
         },
       },
       description: {
-        markdown: 'An array of suggested amounts of tips in the _smallest units_ of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed _max\\_tip\\_amount_.',
+        markdown: 'An array of suggested amounts of tips in the _smallest units_ of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed _max\\_tip\\_amount_.',
       },
       required: false,
     },
@@ -13220,7 +14156,7 @@ const createInvoiceLink: ApiMethod = {
         type: 'str',
       },
       description: {
-        markdown: 'JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of required fields should be provided by the payment provider.',
+        markdown: 'JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.',
       },
       required: false,
     },
@@ -13386,7 +14322,7 @@ const answerShippingQuery: ApiMethod = {
         type: 'str',
       },
       description: {
-        markdown: 'Required if _ok_ is _False_. Error message in human readable form that explains why it is impossible to complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display this message to the user.',
+        markdown: 'Required if _ok_ is _False_. Error message in human-readable form that explains why it is impossible to complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display this message to the user.',
       },
       required: false,
     },
@@ -13429,7 +14365,7 @@ const answerPreCheckoutQuery: ApiMethod = {
         type: 'str',
       },
       description: {
-        markdown: 'Required if _ok_ is _False_. Error message in human readable form that explains the reason for failure to proceed with the checkout (e.g. "Sorry, somebody just bought the last of our amazing black T-shirts while you were busy filling out your payment details. Please choose a different color or garment!"). Telegram will display this message to the user.',
+        markdown: 'Required if _ok_ is _False_. Error message in human-readable form that explains the reason for failure to proceed with the checkout (e.g. "Sorry, somebody just bought the last of our amazing black T-shirts while you were busy filling out your payment details. Please choose a different color or garment!"). Telegram will display this message to the user.',
       },
       required: false,
     },
@@ -13564,7 +14500,7 @@ const editUserStarSubscription: ApiMethod = {
 const setPassportDataErrors: ApiMethod = {
   name: 'setPassportDataErrors',
   description: {
-    markdown: 'Informs a user that some of the Telegram Passport elements they provided contains errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns _True_ on success.\n\nUse this if the data submitted by the user doesn\'t satisfy the standards your service requires for any reason. For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.',
+    markdown: 'Informs a user that some of the Telegram Passport elements they provided contain errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns _True_ on success.\n\nUse this if the data submitted by the user doesn\'t satisfy the standards your service requires for any reason. For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.',
   },
   parameters: [
     {
@@ -13724,7 +14660,7 @@ const sendGame: ApiMethod = {
 const setGameScore: ApiMethod = {
   name: 'setGameScore',
   description: {
-    markdown: 'Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the [Message](https://core.telegram.org/bots/api#message) is returned, otherwise _True_ is returned. Returns an error, if the new score is not greater than the user\'s current score in the chat and _force_ is _False_.',
+    markdown: 'Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, _True_ is returned. Returns an error if the new score is not greater than the user\'s current score in the chat and _force_ is _False_.',
   },
   parameters: [
     {
@@ -13896,6 +14832,8 @@ export const methods = {
   sendAnimation,
   sendVoice,
   sendVideoNote,
+  sendWidget,
+  sendSharedWidget,
   sendPaidMedia,
   sendMediaGroup,
   sendLocation,
@@ -13942,6 +14880,7 @@ export const methods = {
   getChatAdministrators,
   getChatMemberCount,
   getChatMember,
+  getChatShareThemeBackdrops,
   getUserPersonalChatMessages,
   setChatStickerSet,
   deleteChatStickerSet,
@@ -13959,6 +14898,7 @@ export const methods = {
   unhideGeneralForumTopic,
   unpinAllGeneralForumTopicMessages,
   answerCallbackQuery,
+  answerWidgetQuery,
   answerGuestQuery,
   getUserChatBoosts,
   getBusinessConnection,
@@ -13966,6 +14906,7 @@ export const methods = {
   replaceManagedBotToken,
   getManagedBotAccessSettings,
   setManagedBotAccessSettings,
+  setMySettings,
   setMyCommands,
   deleteMyCommands,
   getMyCommands,
@@ -14001,9 +14942,11 @@ export const methods = {
   getBusinessAccountGifts,
   getUserGifts,
   getChatGifts,
+  getUniqueGift,
   convertGiftToStars,
   upgradeGift,
   transferGift,
+  deleteBusinessAccountGift,
   postStory,
   repostStory,
   editStory,
@@ -14017,6 +14960,8 @@ export const methods = {
   editMessageLiveLocation,
   stopMessageLiveLocation,
   editMessageChecklist,
+  editMessageWidgetData,
+  editSharedWidgetData,
   editMessageReplyMarkup,
   stopPoll,
   editEphemeralMessageText,

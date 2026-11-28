@@ -1,6 +1,6 @@
 {
   "name": "setBusinessAccountUsername",
-  "description": "Changes the username of a managed business account. Requires the _can\\_change\\_username_ business bot right. Returns _True_ on success.",
+  "description": "Changes the username of a managed business account. Requires the _can\\_edit\\_username_ business bot right. Returns _True_ on success.",
   "parameters": [
     {
       "name": "business_connection_id",

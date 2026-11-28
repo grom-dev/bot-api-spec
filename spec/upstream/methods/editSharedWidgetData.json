@@ -1,0 +1,24 @@
+{
+  "name": "editSharedWidgetData",
+  "description": "Use this method to edit public data of a shared widget created by the bot. A shared widget can be edited at most once per second. On success, _True_ is returned.",
+  "parameters": [
+    {
+      "name": "widget_id",
+      "rawType": "String",
+      "required": true,
+      "description": "Unique identifier of the shared widget"
+    },
+    {
+      "name": "public_data",
+      "rawType": "String",
+      "required": true,
+      "description": "New public data of the widget, 0-1024 bytes; pass an empty string to remove the public data"
+    },
+    {
+      "name": "cache_time",
+      "rawType": "Integer",
+      "required": false,
+      "description": "The maximum amount of time in seconds that the public data of the widget may be cached client-side; 5-3600. If omitted, then the current value is kept, which is 30 by default."
+    }
+  ]
+}

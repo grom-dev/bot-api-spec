@@ -1,6 +1,6 @@
 {
   "name": "UserProfilePhotos",
-  "description": "This object represent a user's profile pictures.",
+  "description": "This object represents a user's profile pictures.",
   "fields": [
     {
       "name": "total_count",

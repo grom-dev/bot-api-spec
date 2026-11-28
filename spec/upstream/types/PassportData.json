@@ -6,7 +6,7 @@
       "name": "data",
       "rawType": "Array of EncryptedPassportElement",
       "required": true,
-      "description": "Array with information about documents and other Telegram Passport elements that was shared with the bot"
+      "description": "Array with information shared with the bot about documents and other Telegram Passport elements"
     },
     {
       "name": "credentials",

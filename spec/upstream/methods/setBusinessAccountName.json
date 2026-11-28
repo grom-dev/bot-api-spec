@@ -1,6 +1,6 @@
 {
   "name": "setBusinessAccountName",
-  "description": "Changes the first and last name of a managed business account. Requires the _can\\_change\\_name_ business bot right. Returns _True_ on success.",
+  "description": "Changes the first and last name of a managed business account. Requires the _can\\_edit\\_name_ business bot right. Returns _True_ on success.",
   "parameters": [
     {
       "name": "business_connection_id",

@@ -1,6 +1,6 @@
 {
   "name": "Game",
-  "description": "This object represents a game. Use BotFather to create and edit games, their short names will act as unique identifiers.",
+  "description": "This object represents a game. Use BotFather to create and edit games; their short names will act as unique identifiers.",
   "fields": [
     {
       "name": "title",

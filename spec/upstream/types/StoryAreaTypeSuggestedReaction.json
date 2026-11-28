@@ -24,7 +24,7 @@
       "name": "is_flipped",
       "rawType": "Boolean",
       "required": false,
-      "description": "Pass _True_ if reaction area corner is flipped"
+      "description": "Pass _True_ if the reaction area corner is flipped"
     }
   ]
 }

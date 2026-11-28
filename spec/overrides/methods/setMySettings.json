@@ -1,0 +1,54 @@
+{
+  "returnType": {
+    "type": "bool",
+    "literal": true
+  },
+  "parameters": {
+    "inline_feedback_share_denominator": {
+      "type": {
+        "type": "union",
+        "types": [
+          {
+            "type": "int32",
+            "literal": 1
+          },
+          {
+            "type": "int32",
+            "literal": 10
+          },
+          {
+            "type": "int32",
+            "literal": 100
+          },
+          {
+            "type": "int32",
+            "literal": 1000
+          },
+          {
+            "type": "int32",
+            "literal": 0
+          }
+        ]
+      }
+    },
+    "callback_query_mode": {
+      "type": {
+        "type": "union",
+        "types": [
+          {
+            "type": "str",
+            "literal": "default"
+          },
+          {
+            "type": "str",
+            "literal": "auto"
+          },
+          {
+            "type": "str",
+            "literal": "inline"
+          }
+        ]
+      }
+    }
+  }
+}

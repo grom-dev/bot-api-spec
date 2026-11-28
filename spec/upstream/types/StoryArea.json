@@ -4,7 +4,7 @@
   "fields": [
     {
       "name": "position",
-      "rawType": "StoryAreaPosition",
+      "rawType": "AreaPosition",
       "required": true,
       "description": "Position of the area"
     },

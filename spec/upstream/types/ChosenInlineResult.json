@@ -1,6 +1,6 @@
 {
   "name": "ChosenInlineResult",
-  "description": "Represents a [result](https://core.telegram.org/bots/api#inlinequeryresult) of an inline query that was chosen by the user and sent to their chat partner.\n\n**Note:** It is necessary to enable [inline feedback](https://core.telegram.org/bots/inline#collecting-feedback) via [@BotFather](https://t.me/botfather) in order to receive these objects in updates.",
+  "description": "Represents a [result](https://core.telegram.org/bots/api#inlinequeryresult) of an inline query that was chosen by the user and sent to their chat partner.\n\n**Note:** It is necessary to enable [inline feedback](https://core.telegram.org/bots/inline#collecting-feedback) via [@BotFather](https://t.me/botfather) or using the parameter _inline\\_feedback\\_share\\_denominator_ of the method [setMySettings](https://core.telegram.org/bots/api#setmysettings) in order to receive these objects in updates.",
   "fields": [
     {
       "name": "result_id",
@@ -18,13 +18,13 @@
       "name": "location",
       "rawType": "Location",
       "required": false,
-      "description": "Sender location, only for bots that require user location"
+      "description": "Sender location, only for bots that enabled user location requests via [@BotFather](https://t.me/botfather) or using the parameter _needs\\_inline\\_query\\_location_ of the method [setMySettings](https://core.telegram.org/bots/api#setmysettings)"
     },
     {
       "name": "inline_message_id",
       "rawType": "String",
       "required": false,
-      "description": "Identifier of the sent inline message. Available only if there is an [inline keyboard](https://core.telegram.org/bots/api#inlinekeyboardmarkup) attached to the message. Will be also received in [callback queries](https://core.telegram.org/bots/api#callbackquery) and can be used to [edit](https://core.telegram.org/bots/api#updating-messages) the message."
+      "description": "Identifier of the sent inline message. Available only if there is an [inline keyboard](https://core.telegram.org/bots/api#inlinekeyboardmarkup) attached to the message. Will also be received in [callback queries](https://core.telegram.org/bots/api#callbackquery) and can be used to [edit](https://core.telegram.org/bots/api#updating-messages) the message."
     },
     {
       "name": "query",

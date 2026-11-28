@@ -1,30 +1,30 @@
 {
-  "name": "StoryAreaPosition",
-  "description": "Describes the position of a clickable area within a story.",
+  "name": "AreaPosition",
+  "description": "Describes the position of a rectangle area on a story media or a TON wallet card.",
   "fields": [
     {
       "name": "x_percentage",
       "rawType": "Float",
       "required": true,
-      "description": "The abscissa of the area's center, as a percentage of the media width"
+      "description": "The abscissa of the area's center, as a percentage of the media or the card width"
     },
     {
       "name": "y_percentage",
       "rawType": "Float",
       "required": true,
-      "description": "The ordinate of the area's center, as a percentage of the media height"
+      "description": "The ordinate of the area's center, as a percentage of the media or the card height"
     },
     {
       "name": "width_percentage",
       "rawType": "Float",
       "required": true,
-      "description": "The width of the area's rectangle, as a percentage of the media width"
+      "description": "The width of the area's rectangle, as a percentage of the media or the card width"
     },
     {
       "name": "height_percentage",
       "rawType": "Float",
       "required": true,
-      "description": "The height of the area's rectangle, as a percentage of the media height"
+      "description": "The height of the area's rectangle, as a percentage of the media or the card height"
     },
     {
       "name": "rotation_angle",
@@ -36,7 +36,7 @@
       "name": "corner_radius_percentage",
       "rawType": "Float",
       "required": true,
-      "description": "The radius of the rectangle corner rounding, as a percentage of the media width"
+      "description": "The radius of the rectangle corner rounding, as a percentage of the media or the card width"
     }
   ]
 }

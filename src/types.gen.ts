@@ -22,7 +22,7 @@ const Update = t({
         type: 'int32',
       },
       description: {
-        markdown: 'The update\'s unique identifier. Update identifiers start from a certain positive number and increase sequentially. This identifier becomes especially handy if you\'re using [webhooks](https://core.telegram.org/bots/api#setwebhook), since it allows you to ignore repeated updates or to restore the correct update sequence, should they get out of order. If there are no new updates for at least a week, then identifier of the next update will be chosen randomly instead of sequentially.',
+        markdown: 'The update\'s unique identifier. Update identifiers start from a certain positive number and increase sequentially. This identifier becomes especially handy if you\'re using [webhooks](https://core.telegram.org/bots/api#setwebhook), since it allows you to ignore repeated updates or to restore the correct update sequence, should they get out of order. If there are no new updates for at least a week, then the identifier of the next update will be chosen randomly instead of sequentially.',
       },
       required: true,
     },
@@ -143,7 +143,7 @@ const Update = t({
         name: 'MessageReactionCountUpdated',
       },
       description: {
-        markdown: 'Reactions to a message with anonymous reactions were changed. The bot must be an administrator in the chat and must explicitly specify `"message_reaction_count"` in the list of _allowed\\_updates_ to receive these updates. The updates are grouped and can be sent with delay up to a few minutes.',
+        markdown: 'Reactions to a message with anonymous reactions were changed. The bot must be an administrator in the chat and must explicitly specify `"message_reaction_count"` in the list of _allowed\\_updates_ to receive these updates. The updates are grouped and can be sent with a delay of up to a few minutes.',
       },
       required: false,
     },
@@ -165,7 +165,7 @@ const Update = t({
         name: 'ChosenInlineResult',
       },
       description: {
-        markdown: 'The result of an [inline](https://core.telegram.org/bots/api#inline-mode) query that was chosen by a user and sent to their chat partner. Please see our documentation on the [feedback collecting](https://core.telegram.org/bots/inline#collecting-feedback) for details on how to enable these updates for your bot.',
+        markdown: 'The result of an [inline](https://core.telegram.org/bots/api#inline-mode) query that was chosen by a user and sent to their chat partner. Please see our documentation on the [feedback collecting](https://core.telegram.org/bots/inline#collecting-feedback) for details on how to enable these updates for your bot. The updates can also be enabled using the parameter _inline\\_feedback\\_share\\_denominator_ of the method [setMySettings](https://core.telegram.org/bots/api#setmysettings).',
       },
       required: false,
     },
@@ -177,6 +177,28 @@ const Update = t({
       },
       description: {
         markdown: 'New incoming callback query',
+      },
+      required: false,
+    },
+    {
+      name: 'widget_query',
+      type: {
+        type: 'api-type',
+        name: 'WidgetQuery',
+      },
+      description: {
+        markdown: 'New incoming query from a widget in a message sent by the bot or via the bot',
+      },
+      required: false,
+    },
+    {
+      name: 'shared_widget_query',
+      type: {
+        type: 'api-type',
+        name: 'SharedWidgetQuery',
+      },
+      description: {
+        markdown: 'New incoming query from a forwarded message with a shared widget',
       },
       required: false,
     },
@@ -220,7 +242,7 @@ const Update = t({
         name: 'Poll',
       },
       description: {
-        markdown: 'New poll state. Bots receive only updates about manually stopped polls and polls, which are sent by the bot.',
+        markdown: 'New poll state. Bots receive only updates about manually stopped polls and polls which are sent by the bot.',
       },
       required: false,
     },
@@ -297,7 +319,7 @@ const Update = t({
         name: 'ManagedBotUpdated',
       },
       description: {
-        markdown: 'A new bot was created to be managed by the bot, or token or owner of a managed bot was changed',
+        markdown: 'A new bot was created to be managed by the bot, or the token or owner of a managed bot was changed',
       },
       required: false,
     },
@@ -428,6 +450,199 @@ const WebhookInfo = t({
   ],
 })
 
+const BotFullInfo = t({
+  name: 'BotFullInfo',
+  description: {
+    markdown: 'This object contains full information about the bot itself.',
+  },
+  fields: [
+    {
+      name: 'id',
+      type: {
+        type: 'int53',
+      },
+      description: {
+        markdown: 'Unique identifier for this bot.',
+      },
+      required: true,
+    },
+    {
+      name: 'is_bot',
+      type: {
+        type: 'bool',
+        literal: true,
+      },
+      description: {
+        markdown: 'Always _True_',
+      },
+      required: true,
+    },
+    {
+      name: 'first_name',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Bot\'s first name',
+      },
+      required: true,
+    },
+    {
+      name: 'username',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Bot\'s username',
+      },
+      required: false,
+    },
+    {
+      name: 'active_usernames',
+      type: {
+        type: 'array',
+        of: {
+          type: 'str',
+        },
+      },
+      description: {
+        markdown: 'If non-empty, the list of all [active usernames](https://telegram.org/blog/topics-in-groups-collectible-usernames#collectible-usernames) of the bot',
+      },
+      required: false,
+    },
+    {
+      name: 'can_join_groups',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: '_True_, if the bot can be added to groups',
+      },
+      required: true,
+    },
+    {
+      name: 'can_read_all_group_messages',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: '_True_, if [privacy mode](https://core.telegram.org/bots/features#privacy-mode) is disabled for the bot',
+      },
+      required: true,
+    },
+    {
+      name: 'supports_guest_queries',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: '_True_, if the bot supports guest queries from chats it is not a member of',
+      },
+      required: true,
+    },
+    {
+      name: 'supports_inline_queries',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: '_True_, if the bot supports inline queries',
+      },
+      required: true,
+    },
+    {
+      name: 'inline_query_placeholder',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Placeholder for inline queries, which is shown in the input field after the bot\'s username; omitted if the default placeholder is used',
+      },
+      required: false,
+    },
+    {
+      name: 'needs_inline_query_location',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: '_True_, if the bot requests the location of the user with every inline query',
+      },
+      required: true,
+    },
+    {
+      name: 'can_connect_to_business',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: '_True_, if the bot can be connected to a user account to manage it',
+      },
+      required: true,
+    },
+    {
+      name: 'has_main_web_app',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: '_True_, if the bot has a main Web App',
+      },
+      required: true,
+    },
+    {
+      name: 'has_topics_enabled',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: '_True_, if the bot has forum topic mode enabled in private chats',
+      },
+      required: true,
+    },
+    {
+      name: 'allows_users_to_create_topics',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: '_True_, if the bot allows users to create and delete topics in private chats',
+      },
+      required: true,
+    },
+    {
+      name: 'has_topic_sidebar',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: '_True_, if topics in private chats with the bot are shown in a sidebar',
+      },
+      required: true,
+    },
+    {
+      name: 'can_manage_bots',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: '_True_, if other bots can be created to be controlled by the bot',
+      },
+      required: true,
+    },
+    {
+      name: 'supports_join_request_queries',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: '_True_, if the bot supports join request queries and can be assigned to process them',
+      },
+      required: true,
+    },
+  ],
+})
+
 const User = t({
   name: 'User',
   description: {
@@ -513,106 +728,6 @@ const User = t({
       },
       description: {
         markdown: '_True_, if this user added the bot to the attachment menu',
-      },
-      required: false,
-    },
-    {
-      name: 'can_join_groups',
-      type: {
-        type: 'bool',
-      },
-      description: {
-        markdown: '_True_, if the bot can be invited to groups. Returned only in [getMe](https://core.telegram.org/bots/api#getme).',
-      },
-      required: false,
-    },
-    {
-      name: 'can_read_all_group_messages',
-      type: {
-        type: 'bool',
-      },
-      description: {
-        markdown: '_True_, if [privacy mode](https://core.telegram.org/bots/features#privacy-mode) is disabled for the bot. Returned only in [getMe](https://core.telegram.org/bots/api#getme).',
-      },
-      required: false,
-    },
-    {
-      name: 'supports_guest_queries',
-      type: {
-        type: 'bool',
-      },
-      description: {
-        markdown: '_True_, if the bot supports guest queries from chats it is not a member of. Returned only in [getMe](https://core.telegram.org/bots/api#getme).',
-      },
-      required: false,
-    },
-    {
-      name: 'supports_inline_queries',
-      type: {
-        type: 'bool',
-      },
-      description: {
-        markdown: '_True_, if the bot supports inline queries. Returned only in [getMe](https://core.telegram.org/bots/api#getme).',
-      },
-      required: false,
-    },
-    {
-      name: 'can_connect_to_business',
-      type: {
-        type: 'bool',
-      },
-      description: {
-        markdown: '_True_, if the bot can be connected to a user account to manage it. Returned only in [getMe](https://core.telegram.org/bots/api#getme).',
-      },
-      required: false,
-    },
-    {
-      name: 'has_main_web_app',
-      type: {
-        type: 'bool',
-      },
-      description: {
-        markdown: '_True_, if the bot has a main Web App. Returned only in [getMe](https://core.telegram.org/bots/api#getme).',
-      },
-      required: false,
-    },
-    {
-      name: 'has_topics_enabled',
-      type: {
-        type: 'bool',
-      },
-      description: {
-        markdown: '_True_, if the bot has forum topic mode enabled in private chats. Returned only in [getMe](https://core.telegram.org/bots/api#getme).',
-      },
-      required: false,
-    },
-    {
-      name: 'allows_users_to_create_topics',
-      type: {
-        type: 'bool',
-      },
-      description: {
-        markdown: '_True_, if the bot allows users to create and delete topics in private chats. Returned only in [getMe](https://core.telegram.org/bots/api#getme).',
-      },
-      required: false,
-    },
-    {
-      name: 'can_manage_bots',
-      type: {
-        type: 'bool',
-      },
-      description: {
-        markdown: '_True_, if other bots can be created to be controlled by the bot. Returned only in [getMe](https://core.telegram.org/bots/api#getme).',
-      },
-      required: false,
-    },
-    {
-      name: 'supports_join_request_queries',
-      type: {
-        type: 'bool',
-      },
-      description: {
-        markdown: '_True_, if the bot supports join request queries and can be assigned to process them. Returned only in [getMe](https://core.telegram.org/bots/api#getme).',
       },
       required: false,
     },
@@ -1025,7 +1140,7 @@ const ChatFullInfo = t({
         literal: true,
       },
       description: {
-        markdown: '_True_, if privacy settings of the other party in the private chat allows to use `tg://user?id=<user_id>` links only in chats with the user',
+        markdown: '_True_, if the privacy settings of the other party in the private chat allow using `tg://user?id=<user_id>` links only in chats with the user',
       },
       required: false,
     },
@@ -1314,6 +1429,28 @@ const ChatFullInfo = t({
       },
       description: {
         markdown: 'The [Community](https://core.telegram.org/bots/api#community) to which the chat belongs',
+      },
+      required: false,
+    },
+    {
+      name: 'ton_wallet_card',
+      type: {
+        type: 'api-type',
+        name: 'TonWalletCard',
+      },
+      description: {
+        markdown: 'For private chats, the TON wallet card of the user, which is shown on their profile page',
+      },
+      required: false,
+    },
+    {
+      name: 'share_theme',
+      type: {
+        type: 'api-type',
+        name: 'ChatShareTheme',
+      },
+      description: {
+        markdown: 'For private chats, supergroups and channels, the theme of the screen for sharing a link to the user or the chat; omitted if the default theme is used',
       },
       required: false,
     },
@@ -1867,12 +2004,23 @@ const Message = t({
       required: false,
     },
     {
+      name: 'widget',
+      type: {
+        type: 'api-type',
+        name: 'Widget',
+      },
+      description: {
+        markdown: 'Message is an HTML widget, information about the widget',
+      },
+      required: false,
+    },
+    {
       name: 'caption',
       type: {
         type: 'str',
       },
       description: {
-        markdown: 'Caption for the animation, audio, document, paid media, photo, video or voice',
+        markdown: 'Caption for the animation, audio, document, live photo, paid media, photo, video, voice, or widget',
       },
       required: false,
     },
@@ -1897,7 +2045,7 @@ const Message = t({
         literal: true,
       },
       description: {
-        markdown: '_True_, if the caption must be shown above the message media',
+        markdown: '_True_, if the caption must be shown above the message media or the widget',
       },
       required: false,
     },
@@ -2056,7 +2204,7 @@ const Message = t({
         },
       },
       description: {
-        markdown: 'A chat photo was change to this value',
+        markdown: 'A chat photo was changed to this value',
       },
       required: false,
     },
@@ -2089,7 +2237,7 @@ const Message = t({
         literal: true,
       },
       description: {
-        markdown: 'Service message: the supergroup has been created. This field can\'t be received in a message coming through updates, because bot can\'t be a member of a supergroup when it is created. It can only be found in reply\\_to\\_message if someone replies to a very first message in a directly created supergroup.',
+        markdown: 'Service message: the supergroup has been created. This field can\'t be received in a message coming through updates, because a bot can\'t be a member of a supergroup when it is created. It can only be found in reply\\_to\\_message if someone replies to the very first message in a directly created supergroup.',
       },
       required: false,
     },
@@ -2100,7 +2248,7 @@ const Message = t({
         literal: true,
       },
       description: {
-        markdown: 'Service message: the channel has been created. This field can\'t be received in a message coming through updates, because bot can\'t be a member of a channel when it is created. It can only be found in reply\\_to\\_message if someone replies to a very first message in a channel.',
+        markdown: 'Service message: the channel has been created. This field can\'t be received in a message coming through updates, because a bot can\'t be a member of a channel when it is created. It can only be found in reply\\_to\\_message if someone replies to the very first message in a channel.',
       },
       required: false,
     },
@@ -2251,7 +2399,7 @@ const Message = t({
         name: 'WriteAccessAllowed',
       },
       description: {
-        markdown: 'Service message: the user allowed the bot to write messages after adding it to the attachment or side menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method [requestWriteAccess](https://core.telegram.org/bots/webapps#initializing-mini-apps)',
+        markdown: 'Service message: the user allowed the bot to write messages after adding it to the attachment or side menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method [requestWriteAccess](https://core.telegram.org/bots/webapps#initializing-mini-apps), or the user was invited to the private chat with the bot by the owner of the bot',
       },
       required: false,
     },
@@ -2498,6 +2646,17 @@ const Message = t({
       required: false,
     },
     {
+      name: 'paid_messages_waived',
+      type: {
+        type: 'api-type',
+        name: 'PaidMessagesWaived',
+      },
+      description: {
+        markdown: 'Service message: the sender of the message used a link of the other user, which allows sending messages to the user without paying Telegram Stars',
+      },
+      required: false,
+    },
+    {
       name: 'poll_option_added',
       type: {
         type: 'api-type',
@@ -2571,6 +2730,17 @@ const Message = t({
       },
       description: {
         markdown: 'Service message: payment for a suggested post was refunded',
+      },
+      required: false,
+    },
+    {
+      name: 'ton_wallet_transfer',
+      type: {
+        type: 'api-type',
+        name: 'TonWalletTransfer',
+      },
+      description: {
+        markdown: 'Service message: a transfer with a TON wallet',
       },
       required: false,
     },
@@ -2655,7 +2825,7 @@ const MessageId = t({
         type: 'int32',
       },
       description: {
-        markdown: 'Unique message identifier. In specific instances (e.g., message containing a video sent to a big chat), the server might automatically schedule a message instead of sending it immediately. In such cases, this field will be 0 and the relevant message will be unusable until it is actually sent.',
+        markdown: 'Unique message identifier. In specific instances (e.g., a message containing a video sent to a big chat), the server might automatically schedule a message instead of sending it immediately. In such cases, this field will be 0 and the relevant message will be unusable until it is actually sent.',
       },
       required: true,
     },
@@ -2761,6 +2931,14 @@ const MessageEntity = t({
           },
           {
             type: 'str',
+            literal: 'bank_card_number',
+          },
+          {
+            type: 'str',
+            literal: 'ton_address',
+          },
+          {
+            type: 'str',
             literal: 'bold',
           },
           {
@@ -2814,7 +2992,7 @@ const MessageEntity = t({
         ],
       },
       description: {
-        markdown: 'Type of the entity. Currently, can be “mention” (`@username`), “hashtag” (`#hashtag` or `#hashtag@chatusername`), “cashtag” (`$USD` or `$USD@chatusername`), “bot\\_command” (`/start@jobs_bot`), “url” (`https://telegram.org`), “email” (`do-not-reply@telegram.org`), “phone\\_number” (`+1-212-555-0123`), “bold” (**bold text**), “italic” (_italic text_), “underline” (underlined text), “strikethrough” (strikethrough text), “spoiler” (spoiler message), “blockquote” (block quotation), “expandable\\_blockquote” (collapsed-by-default block quotation), “code” (monowidth string), “pre” (monowidth block), “text\\_link” (for clickable text URLs), “text\\_mention” (for users [without usernames](https://telegram.org/blog/edit#new-mentions)), “custom\\_emoji” (for inline custom emoji stickers), or “date\\_time” (for formatted date and time).',
+        markdown: 'Type of the entity. Currently, can be “mention” (`@username`), “hashtag” (`#hashtag` or `#hashtag@chatusername`), “cashtag” (`$USD` or `$USD@chatusername`), “bot\\_command” (`/start@jobs_bot`), “url” (`https://telegram.org`), “email” (`do-not-reply@telegram.org`), “phone\\_number” (`+1-212-555-0123`), “bank\\_card\\_number” (bank card number), “ton\\_address” (address in the TON blockchain), “bold” (**bold text**), “italic” (_italic text_), “underline” (underlined text), “strikethrough” (strikethrough text), “spoiler” (spoiler message), “blockquote” (block quotation), “expandable\\_blockquote” (collapsed-by-default block quotation), “code” (monowidth string), “pre” (monowidth block), “text\\_link” (for clickable text URLs), “text\\_mention” (for users [without usernames](https://telegram.org/blog/edit#new-mentions)), “custom\\_emoji” (for inline custom emoji stickers), or “date\\_time” (for formatted date and time).',
       },
       required: true,
     },
@@ -2844,7 +3022,7 @@ const MessageEntity = t({
         type: 'str',
       },
       description: {
-        markdown: 'For “text\\_link” only, URL that will be opened after user taps on the text',
+        markdown: 'For “text\\_link” only, URL that will be opened after the user taps on the text',
       },
       required: false,
     },
@@ -2914,7 +3092,7 @@ const TextQuote = t({
         type: 'str',
       },
       description: {
-        markdown: 'Text of the quoted part of a message that is replied to by the given message',
+        markdown: 'Text of the quoted part of a message that is replied to by the given message; may be empty if the quote was chosen from a rich message',
       },
       required: true,
     },
@@ -2933,12 +3111,26 @@ const TextQuote = t({
       required: false,
     },
     {
+      name: 'rich_texts',
+      type: {
+        type: 'array',
+        of: {
+          type: 'api-type',
+          name: 'RichText',
+        },
+      },
+      description: {
+        markdown: 'Rich text of the quote if it was chosen from a [rich message](https://core.telegram.org/bots/api#richmessage). May contain only plain text, [RichTextBold](https://core.telegram.org/bots/api#richtextbold), [RichTextItalic](https://core.telegram.org/bots/api#richtextitalic), [RichTextUnderline](https://core.telegram.org/bots/api#richtextunderline), [RichTextStrikethrough](https://core.telegram.org/bots/api#richtextstrikethrough), [RichTextSpoiler](https://core.telegram.org/bots/api#richtextspoiler), [RichTextSubscript](https://core.telegram.org/bots/api#richtextsubscript), [RichTextSuperscript](https://core.telegram.org/bots/api#richtextsuperscript), [RichTextDateTime](https://core.telegram.org/bots/api#richtextdatetime), [RichTextCustomEmoji](https://core.telegram.org/bots/api#richtextcustomemoji), [RichTextMathematicalExpression](https://core.telegram.org/bots/api#richtextmathematicalexpression), and arrays of them.',
+      },
+      required: false,
+    },
+    {
       name: 'position',
       type: {
         type: 'int32',
       },
       description: {
-        markdown: 'Approximate quote position in the original message in UTF-16 code units as specified by the sender',
+        markdown: 'Approximate quote position in the original message in UTF-16 code units as specified by the sender. For quotes from rich messages, it is the position in the text formed by joining plain texts of all quotable texts of the message, separated by line feeds.',
       },
       required: true,
     },
@@ -3130,6 +3322,17 @@ const ExternalReplyInfo = t({
       required: false,
     },
     {
+      name: 'widget',
+      type: {
+        type: 'api-type',
+        name: 'Widget',
+      },
+      description: {
+        markdown: 'Message is an HTML widget, information about the widget',
+      },
+      required: false,
+    },
+    {
       name: 'has_media_spoiler',
       type: {
         type: 'bool',
@@ -3283,7 +3486,7 @@ const ReplyParameters = t({
         ],
       },
       description: {
-        markdown: 'If the message to be replied to is from a different chat, unique identifier for the chat or username of the bot, supergroup or channel in the format `@username`. Not supported for messages sent on behalf of a business account, messages from channel direct messages chats and ephemeral messages.',
+        markdown: 'If the message to be replied to is from a different chat, unique identifier for the chat or username of the bot, supergroup, or channel in the format `@username`. Not supported for messages sent on behalf of a business account, messages from channel direct messages chats and ephemeral messages.',
       },
       required: false,
     },
@@ -3356,12 +3559,26 @@ const ReplyParameters = t({
       required: false,
     },
     {
+      name: 'quote_rich_texts',
+      type: {
+        type: 'array',
+        of: {
+          type: 'api-type',
+          name: 'RichText',
+        },
+      },
+      description: {
+        markdown: 'An array of quoted parts of the [rich message](https://core.telegram.org/bots/api#richmessage) to be replied to. Must contain one element for each quoted text of the message in the order of their appearance. Each of the following is a separate quoted text: the text of a paragraph, a heading, a preformatted block, a footer, or a mathematical expression; the text and the credit of a block quotation or a pull quotation; the summary of a details block; the caption and each cell of a table; the text and the credit of a caption of a media block, a collage, a slideshow, or a map. Texts of blocks nested in lists, block quotations, details, collages, and slideshows are separate quoted texts too. The first and the last elements can contain only a part of the corresponding text; all other elements must contain the whole text. Formatting of the quoted parts must be kept, and rich texts must be nested in the same way as in the message received from the server. Mathematical expressions must be quoted entirely. Buttons in [RichBlockButtons](https://core.telegram.org/bots/api#richblockbuttons), anchors and dividers can\'t be quoted. Up to 32 quoted texts with a total length of up to 1024 characters can be specified. Only plain text, [RichTextBold](https://core.telegram.org/bots/api#richtextbold), [RichTextItalic](https://core.telegram.org/bots/api#richtextitalic), [RichTextUnderline](https://core.telegram.org/bots/api#richtextunderline), [RichTextStrikethrough](https://core.telegram.org/bots/api#richtextstrikethrough), [RichTextSpoiler](https://core.telegram.org/bots/api#richtextspoiler), [RichTextSubscript](https://core.telegram.org/bots/api#richtextsubscript), [RichTextSuperscript](https://core.telegram.org/bots/api#richtextsuperscript), [RichTextDateTime](https://core.telegram.org/bots/api#richtextdatetime), [RichTextCustomEmoji](https://core.telegram.org/bots/api#richtextcustomemoji), [RichTextMathematicalExpression](https://core.telegram.org/bots/api#richtextmathematicalexpression), and arrays of them are kept in the quote; other rich text types are replaced with their text. If non-empty, then _quote_, _quote\\_parse\\_mode_ and _quote\\_entities_ are ignored.',
+      },
+      required: false,
+    },
+    {
       name: 'quote_position',
       type: {
         type: 'int32',
       },
       description: {
-        markdown: 'Position of the quote in the original message in UTF-16 code units',
+        markdown: 'Position of the quote in the original message in UTF-16 code units. For quotes from rich messages, it is the position in the text formed by joining plain texts of all quotable texts of the message, separated by line feeds.',
       },
       required: false,
     },
@@ -3391,7 +3608,7 @@ const ReplyParameters = t({
 const EphemeralMessageParameters = t({
   name: 'EphemeralMessageParameters',
   description: {
-    markdown: '',
+    markdown: 'Describes the parameters of an ephemeral message to be sent.',
   },
   fields: [
     {
@@ -3400,9 +3617,9 @@ const EphemeralMessageParameters = t({
         type: 'int32',
       },
       description: {
-        markdown: 'Identifier of the user who will receive the message. It is not guaranteed that the user will receive the message, especially if they are offline. See [here](https://core.telegram.org/bots/api#ephemeral-messages-and-commands) for more details.',
+        markdown: 'Identifier of the user who will receive the message; required unless the message is sent as an ephemeral reply to a callback query. If omitted, then the parameter _chat\\_id_ of the method is ignored. If specified together with _callback\\_query\\_id_, then it must be the identifier of the user who pressed the button. Must be omitted for messages sent in chats where the bot isn\'t a member, unless the message is a reply to an ephemeral message. It is not guaranteed that the user will receive the message, especially if they are offline. See [here](https://core.telegram.org/bots/api#ephemeral-messages-and-commands) for more details.',
       },
-      required: true,
+      required: false,
     },
     {
       name: 'callback_query_id',
@@ -3410,7 +3627,7 @@ const EphemeralMessageParameters = t({
         type: 'str',
       },
       description: {
-        markdown: 'Identifier of the callback query which triggered the message, if any',
+        markdown: 'Identifier of the callback query which triggered the message, if any. If specified and _receiver\\_user\\_id_ is omitted, then the message is sent as an ephemeral reply to the callback query and will be shown only to the user who pressed the button. Ephemeral replies can\'t be sent to callback queries from messages in channel direct messages chats. The bot must still answer the callback query using [answerCallbackQuery](https://core.telegram.org/bots/api#answercallbackquery).',
       },
       required: false,
     },
@@ -4000,7 +4217,7 @@ const LivePhoto = t({
         type: 'str',
       },
       description: {
-        markdown: 'Identifier for the video file which can be used to download or reuse the file',
+        markdown: 'Identifier for the video file, which can be used to download or reuse the file',
       },
       required: true,
     },
@@ -4010,7 +4227,7 @@ const LivePhoto = t({
         type: 'str',
       },
       description: {
-        markdown: 'Unique identifier for the video file which is supposed to be the same over time and for different bots. Can\'t be used to download or reuse the file.',
+        markdown: 'Unique identifier for the video file, which is supposed to be the same over time and for different bots. Can\'t be used to download or reuse the file.',
       },
       required: true,
     },
@@ -4441,6 +4658,75 @@ const Voice = t({
       },
       description: {
         markdown: 'File size in bytes.',
+      },
+      required: false,
+    },
+  ],
+})
+
+const Widget = t({
+  name: 'Widget',
+  description: {
+    markdown: 'This object describes an [HTML widget](https://core.telegram.org/bots/widgets).',
+  },
+  fields: [
+    {
+      name: 'id',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Unique identifier of the shared widget, which can be used to send the widget again using the method [sendSharedWidget](https://core.telegram.org/bots/api#sendsharedwidget); omitted if the widget isn\'t shared',
+      },
+      required: false,
+    },
+    {
+      name: 'width',
+      type: {
+        type: 'int32',
+      },
+      description: {
+        markdown: 'Width of the widget in logical pixels; omitted if the widget must occupy the whole width of the message bubble',
+      },
+      required: false,
+    },
+    {
+      name: 'height',
+      type: {
+        type: 'int32',
+      },
+      description: {
+        markdown: 'Height of the widget in logical pixels; omitted if the height of the widget isn\'t fixed',
+      },
+      required: false,
+    },
+    {
+      name: 'html',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'HTML code of the widget',
+      },
+      required: true,
+    },
+    {
+      name: 'public_data',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Public data of the widget, which is available wherever the widget is shown. All messages with a shared widget have the same public data.',
+      },
+      required: false,
+    },
+    {
+      name: 'chat_data',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Data of the widget, which is specific to the message',
       },
       required: false,
     },
@@ -5339,7 +5625,7 @@ const Poll = t({
         type: 'bool',
       },
       description: {
-        markdown: '_True_, if the poll allows to change the chosen answer options',
+        markdown: '_True_, if the poll allows changing the chosen answer options',
       },
       required: true,
     },
@@ -5349,7 +5635,7 @@ const Poll = t({
         type: 'bool',
       },
       description: {
-        markdown: '_True_ if voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours',
+        markdown: '_True_, if voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours',
       },
       required: true,
     },
@@ -5826,7 +6112,7 @@ const Location = t({
         type: 'int32',
       },
       description: {
-        markdown: 'The direction in which user is moving, in degrees; 1-360. For active live locations only.',
+        markdown: 'The direction in which the user is moving, in degrees; 1-360. For active live locations only.',
       },
       required: false,
     },
@@ -6056,7 +6342,7 @@ const ManagedBotUpdated = t({
         name: 'User',
       },
       description: {
-        markdown: 'Information about the bot. Token of the bot can be fetched using the method [getManagedBotToken](https://core.telegram.org/bots/api#getmanagedbottoken).',
+        markdown: 'Information about the bot. The token of the bot can be fetched using the method [getManagedBotToken](https://core.telegram.org/bots/api#getmanagedbottoken).',
       },
       required: true,
     },
@@ -6883,7 +7169,7 @@ const ForumTopicReopened = t({
 const GeneralForumTopicHidden = t({
   name: 'GeneralForumTopicHidden',
   description: {
-    markdown: 'This object represents a service message about General forum topic hidden in the chat. Currently holds no information.',
+    markdown: 'This object represents a service message about the General forum topic hidden in the chat. Currently holds no information.',
   },
   fields: [],
 })
@@ -6891,7 +7177,7 @@ const GeneralForumTopicHidden = t({
 const GeneralForumTopicUnhidden = t({
   name: 'GeneralForumTopicUnhidden',
   description: {
-    markdown: 'This object represents a service message about General forum topic unhidden in the chat. Currently holds no information.',
+    markdown: 'This object represents a service message about the General forum topic unhidden in the chat. Currently holds no information.',
   },
   fields: [],
 })
@@ -7058,7 +7344,7 @@ const ChatShared = t({
 const WriteAccessAllowed = t({
   name: 'WriteAccessAllowed',
   description: {
-    markdown: 'This object represents a service message about a user allowing a bot to write messages after adding it to the attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method [requestWriteAccess](https://core.telegram.org/bots/webapps#initializing-mini-apps).',
+    markdown: 'This object represents a service message about a user allowing a bot to write messages after adding it to the attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method [requestWriteAccess](https://core.telegram.org/bots/webapps#initializing-mini-apps), or about a user being invited to the private chat with the bot by the owner of the bot.',
   },
   fields: [
     {
@@ -7088,6 +7374,17 @@ const WriteAccessAllowed = t({
       },
       description: {
         markdown: '_True_, if the access was granted when the bot was added to the attachment or side menu',
+      },
+      required: false,
+    },
+    {
+      name: 'inviter',
+      type: {
+        type: 'api-type',
+        name: 'User',
+      },
+      description: {
+        markdown: 'The owner of the bot, if the access was granted when the owner invited the user to the private chat with the bot. Bot owners can invite up to 10 users at once by pressing the link `https://t.me/botinvite/<bot_username>`.',
       },
       required: false,
     },
@@ -7414,6 +7711,63 @@ const SuggestedPostRefunded = t({
   ],
 })
 
+const PaidMessagesWaived = t({
+  name: 'PaidMessagesWaived',
+  description: {
+    markdown: 'Describes a service message about the sender of the message using a link of the other user, which allows sending messages to the user without paying Telegram Stars. Currently holds no information.',
+  },
+  fields: [],
+})
+
+const TonWalletTransfer = t({
+  name: 'TonWalletTransfer',
+  description: {
+    markdown: 'Describes a service message about a transfer with a TON wallet.',
+  },
+  fields: [
+    {
+      name: 'transaction_id',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Unique identifier of the transaction; may be empty if the transfer hasn\'t been sent yet',
+      },
+      required: true,
+    },
+    {
+      name: 'peer_address',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Address of the transfer peer in the TON blockchain',
+      },
+      required: true,
+    },
+    {
+      name: 'amount',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'The amount of transferred cryptocurrency, in the _smallest units_ of the cryptocurrency, as a decimal number; negative for outgoing transfers',
+      },
+      required: true,
+    },
+    {
+      name: 'comment',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Comment added to the transfer; omitted if the comment is encrypted',
+      },
+      required: false,
+    },
+  ],
+})
+
 const GiveawayCreated = t({
   name: 'GiveawayCreated',
   description: {
@@ -7469,7 +7823,7 @@ const Giveaway = t({
         type: 'int32',
       },
       description: {
-        markdown: 'The number of users which are supposed to be selected as winners of the giveaway',
+        markdown: 'The number of users who are supposed to be selected as winners of the giveaway',
       },
       required: true,
     },
@@ -7501,7 +7855,7 @@ const Giveaway = t({
         type: 'str',
       },
       description: {
-        markdown: 'Description of additional giveaway prize',
+        markdown: 'Description of an additional giveaway prize',
       },
       required: false,
     },
@@ -7670,7 +8024,7 @@ const GiveawayWinners = t({
         type: 'str',
       },
       description: {
-        markdown: 'Description of additional giveaway prize',
+        markdown: 'Description of an additional giveaway prize',
       },
       required: false,
     },
@@ -7903,7 +8257,7 @@ const SuggestedPostParameters = t({
         type: 'int32',
       },
       description: {
-        markdown: 'Proposed send date of the post. If specified, then the date must be between 300 second and 2678400 seconds (30 days) in the future. If the field is omitted, then the post can be published at any time within 30 days at the sole discretion of the user who approves it.',
+        markdown: 'Proposed send date of the post. If specified, then the date must be between 300 seconds and 2678400 seconds (30 days) in the future. If the field is omitted, then the post can be published at any time within 30 days at the sole discretion of the user who approves it.',
       },
       required: false,
     },
@@ -7943,7 +8297,7 @@ const DirectMessagesTopic = t({
 const UserProfilePhotos = t({
   name: 'UserProfilePhotos',
   description: {
-    markdown: 'This object represent a user\'s profile pictures.',
+    markdown: 'This object represents a user\'s profile pictures.',
   },
   fields: [
     {
@@ -8154,7 +8508,7 @@ const ReplyKeyboardMarkup = t({
         type: 'bool',
       },
       description: {
-        markdown: 'Use this parameter if you want to show the keyboard to specific users only. Targets: 1) users that are @mentioned in the _text_ of the [Message](https://core.telegram.org/bots/api#message) object; 2) if the bot\'s message is a reply to a message in the same chat and forum topic, sender of the original message.\n\n_Example:_ A user requests to change the bot\'s language, bot replies to the request with a keyboard to select the new language. Other users in the group don\'t see the keyboard.',
+        markdown: 'Use this parameter if you want to show the keyboard to specific users only. Targets: 1) users that are @mentioned in the _text_ of the [Message](https://core.telegram.org/bots/api#message) object; 2) if the bot\'s message is a reply to a message in the same chat and forum topic, sender of the original message.\n\n_Example:_ A user requests to change the bot\'s language, and the bot replies to the request with a keyboard to select the new language. Other users in the group don\'t see the keyboard.',
       },
       required: false,
     },
@@ -8250,7 +8604,7 @@ const KeyboardButton = t({
         name: 'KeyboardButtonRequestManagedBot',
       },
       description: {
-        markdown: 'If specified, pressing the button will ask the user to create and share a bot that will be managed by the current bot. Available for bots that enabled management of other bots in the [@BotFather](https://t.me/BotFather) Mini App. Available in private chats only.',
+        markdown: 'If specified, pressing the button will ask the user to create and share a bot that will be managed by the current bot. Available for bots that enabled management of other bots in the [@BotFather](https://t.me/BotFather) Mini App or using the parameter _can\\_manage\\_bots_ of the method [setMySettings](https://core.telegram.org/bots/api#setmysettings). Available in private chats only.',
       },
       required: false,
     },
@@ -8381,7 +8735,7 @@ const KeyboardButtonRequestUsers = t({
 const KeyboardButtonRequestChat = t({
   name: 'KeyboardButtonRequestChat',
   description: {
-    markdown: 'This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted requested rights in the chat if appropriate. [More about requesting chats »](https://core.telegram.org/bots/features#chat-and-user-selection).',
+    markdown: 'This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted the requested rights in the chat if appropriate. [More about requesting chats »](https://core.telegram.org/bots/features#chat-and-user-selection).',
   },
   fields: [
     {
@@ -8531,7 +8885,7 @@ const KeyboardButtonRequestManagedBot = t({
         type: 'str',
       },
       description: {
-        markdown: 'Suggested username for the bot',
+        markdown: 'Suggested username for the bot. The username must end with “bot”. If the user creating the bot has a Telegram Premium subscription, then the username can also end with “agent”, “ai”, “app”, “game”, or “gay”; in this case, the username will be assigned to the bot as a secondary username, and a regular username ending with “bot” will be assigned to the bot automatically.',
       },
       required: false,
     },
@@ -8541,7 +8895,7 @@ const KeyboardButtonRequestManagedBot = t({
 const KeyboardButtonPollType = t({
   name: 'KeyboardButtonPollType',
   description: {
-    markdown: 'This object represents type of a poll, which is allowed to be created and sent when the corresponding button is pressed.',
+    markdown: 'This object represents the type of a poll, which is allowed to be created and sent when the corresponding button is pressed.',
   },
   fields: [
     {
@@ -8580,7 +8934,7 @@ const ReplyKeyboardRemove = t({
         literal: true,
       },
       description: {
-        markdown: 'Requests clients to remove the custom keyboard (user will not be able to summon this keyboard; if you want to hide the keyboard from sight but keep it accessible, use _one\\_time\\_keyboard_ in [ReplyKeyboardMarkup](https://core.telegram.org/bots/api#replykeyboardmarkup))',
+        markdown: 'Requests clients to remove the custom keyboard (the user will not be able to summon this keyboard; if you want to hide the keyboard from sight but keep it accessible, use _one\\_time\\_keyboard_ in [ReplyKeyboardMarkup](https://core.telegram.org/bots/api#replykeyboardmarkup))',
       },
       required: true,
     },
@@ -8590,7 +8944,7 @@ const ReplyKeyboardRemove = t({
         type: 'bool',
       },
       description: {
-        markdown: 'Use this parameter if you want to remove the keyboard for specific users only. Targets: 1) users that are @mentioned in the _text_ of the [Message](https://core.telegram.org/bots/api#message) object; 2) if the bot\'s message is a reply to a message in the same chat and forum topic, sender of the original message.\n\n_Example:_ A user votes in a poll, bot returns confirmation message in reply to the vote and removes the keyboard for that user, while still showing the keyboard with poll options to users who haven\'t voted yet.',
+        markdown: 'Use this parameter if you want to remove the keyboard for specific users only. Targets: 1) users that are @mentioned in the _text_ of the [Message](https://core.telegram.org/bots/api#message) object; 2) if the bot\'s message is a reply to a message in the same chat and forum topic, sender of the original message.\n\n_Example:_ A user votes in a poll, and the bot returns a confirmation message in reply to the vote and removes the keyboard for that user, while still showing the keyboard with poll options to users who haven\'t voted yet.',
       },
       required: false,
     },
@@ -8710,7 +9064,7 @@ const InlineKeyboardButton = t({
         name: 'WebAppInfo',
       },
       description: {
-        markdown: 'Description of the [Web App](https://core.telegram.org/bots/webapps) that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method [answerWebAppQuery](https://core.telegram.org/bots/api#answerwebappquery). Available only in private chats between a user and the bot. Not supported for messages sent on behalf of a business account.',
+        markdown: 'Description of the [Web App](https://core.telegram.org/bots/webapps) that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method [answerWebAppQuery](https://core.telegram.org/bots/api#answerwebappquery). Available only in private chats between a user and the bot. Not supported for messages sent on behalf of a business account and ephemeral messages.',
       },
       required: false,
     },
@@ -8784,7 +9138,7 @@ const InlineKeyboardButton = t({
         type: 'bool',
       },
       description: {
-        markdown: 'Specify _True_, to send a [Pay button](https://core.telegram.org/bots/api#payments). Substrings “![⭐](//telegram.org/img/emoji/40/E2AD90.png)” and “XTR” in the buttons\'s text will be replaced with a Telegram Star icon.\n\n**NOTE:** This type of button **must** always be the first button in the first row and can only be used in invoice messages.',
+        markdown: 'Specify _True_ to send a [Pay button](https://core.telegram.org/bots/api#payments). Substrings “![⭐](//telegram.org/img/emoji/40/E2AD90.png)” and “XTR” in the button\'s text will be replaced with a Telegram Star icon.\n\n**NOTE:** This type of button **must** always be the first button in the first row and can only be used in invoice messages.',
       },
       required: false,
     },
@@ -8940,7 +9294,7 @@ const DisabledButton = t({
 const CallbackQuery = t({
   name: 'CallbackQuery',
   description: {
-    markdown: 'This object represents an incoming callback query from a callback button in an [inline keyboard](https://core.telegram.org/bots/features#inline-keyboards). If the button that originated the query was attached to a message sent by the bot, the field _message_ will be present. If the button was attached to a message sent via the bot (in [inline mode](https://core.telegram.org/bots/api#inline-mode)), the field _inline\\_message\\_id_ will be present. Exactly one of the fields _data_ or _game\\_short\\_name_ will be present.\n\n> **NOTE:** After the user presses a callback button, Telegram clients will display a progress bar until you call [answerCallbackQuery](https://core.telegram.org/bots/api#answercallbackquery). It is, therefore, necessary to react by calling [answerCallbackQuery](https://core.telegram.org/bots/api#answercallbackquery) even if no notification to the user is needed (e.g., without specifying any of the optional parameters).',
+    markdown: 'This object represents an incoming callback query from a callback button in an [inline keyboard](https://core.telegram.org/bots/features#inline-keyboards) or in a [rich message](https://core.telegram.org/bots/api#richmessage). If the button that originated the query belongs to a message sent by the bot, the field _message_ will be present, unless the field _inline\\_message\\_id_ is used instead as specified by the parameter _callback\\_query\\_mode_ of the method [setMySettings](https://core.telegram.org/bots/api#setmysettings). If the button belongs to a message sent via the bot (in [inline mode](https://core.telegram.org/bots/api#inline-mode)), the field _inline\\_message\\_id_ will be present. Exactly one of the fields _data_ or _game\\_short\\_name_ will be present.\n\n> **NOTE:** After the user presses a callback button, Telegram clients will display a progress bar until you call [answerCallbackQuery](https://core.telegram.org/bots/api#answercallbackquery). It is, therefore, necessary to react by calling [answerCallbackQuery](https://core.telegram.org/bots/api#answercallbackquery) even if no notification to the user is needed (e.g., without specifying any of the optional parameters).',
   },
   fields: [
     {
@@ -8981,7 +9335,7 @@ const CallbackQuery = t({
         type: 'str',
       },
       description: {
-        markdown: 'Identifier of the message sent via the bot in inline mode, that originated the query',
+        markdown: 'Identifier of the message sent via the bot in inline mode, that originated the query. Can also be present for messages sent by the bot, depending on the parameter _callback\\_query\\_mode_ of the method [setMySettings](https://core.telegram.org/bots/api#setmysettings).',
       },
       required: false,
     },
@@ -9001,7 +9355,7 @@ const CallbackQuery = t({
         type: 'str',
       },
       description: {
-        markdown: 'Data associated with the callback button. Be aware that the message originated the query can contain no callback buttons with this data.',
+        markdown: 'Data associated with the callback button. Be aware that the message that originated the query can contain no callback buttons with this data.',
       },
       required: false,
     },
@@ -9018,10 +9372,388 @@ const CallbackQuery = t({
   ],
 })
 
+const WidgetQueryType = t({
+  name: 'WidgetQueryType',
+  description: {
+    markdown: 'This object describes the type of a query from a widget. Currently, it can be one of\n\n-   [WidgetQueryTypeData](https://core.telegram.org/bots/api#widgetquerytypedata)\n-   [WidgetQueryTypeSignData](https://core.telegram.org/bots/api#widgetquerytypesigndata)\n-   [WidgetQueryTypeSentTransaction](https://core.telegram.org/bots/api#widgetquerytypesenttransaction)',
+  },
+  oneOf: [
+    {
+      type: 'api-type',
+      name: 'WidgetQueryTypeData',
+    },
+    {
+      type: 'api-type',
+      name: 'WidgetQueryTypeSignData',
+    },
+    {
+      type: 'api-type',
+      name: 'WidgetQueryTypeSentTransaction',
+    },
+  ],
+})
+
+const WidgetQueryTypeData = t({
+  name: 'WidgetQueryTypeData',
+  description: {
+    markdown: 'The query contains data for the bot.',
+  },
+  fields: [
+    {
+      name: 'type',
+      type: {
+        type: 'str',
+        literal: 'data',
+      },
+      description: {
+        markdown: 'Type of the query, always “data”',
+      },
+      required: true,
+    },
+    {
+      name: 'wallet_card',
+      type: {
+        type: 'api-type',
+        name: 'TonWalletCard',
+      },
+      description: {
+        markdown: 'TON wallet card of the user who sent the query, if it was sent to the bot along with the query',
+      },
+      required: false,
+    },
+  ],
+})
+
+const WidgetQueryTypeSignData = t({
+  name: 'WidgetQueryTypeSignData',
+  description: {
+    markdown: 'The query contains data signed by a TON wallet of the user who sent the query. The data is signed for the domain `bot<bot_id>`, where `<bot_id>` is the identifier of the bot.',
+  },
+  fields: [
+    {
+      name: 'type',
+      type: {
+        type: 'str',
+        literal: 'sign_data',
+      },
+      description: {
+        markdown: 'Type of the query, always “sign\\_data”',
+      },
+      required: true,
+    },
+    {
+      name: 'wallet',
+      type: {
+        type: 'api-type',
+        name: 'WidgetQueryWallet',
+      },
+      description: {
+        markdown: 'The wallet that signed the data',
+      },
+      required: true,
+    },
+    {
+      name: 'sign_data',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'JSON-serialized signed data',
+      },
+      required: true,
+    },
+  ],
+})
+
+const WidgetQueryTypeSentTransaction = t({
+  name: 'WidgetQueryTypeSentTransaction',
+  description: {
+    markdown: 'The query notifies the bot about a transaction sent from a TON wallet of the user who sent the query.',
+  },
+  fields: [
+    {
+      name: 'type',
+      type: {
+        type: 'str',
+        literal: 'sent_transaction',
+      },
+      description: {
+        markdown: 'Type of the query, always “sent\\_transaction”',
+      },
+      required: true,
+    },
+    {
+      name: 'wallet',
+      type: {
+        type: 'api-type',
+        name: 'WidgetQueryWallet',
+      },
+      description: {
+        markdown: 'The wallet from which the transaction was sent',
+      },
+      required: true,
+    },
+    {
+      name: 'msg_hash',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Value of _msg\\_hash_ of the transaction',
+      },
+      required: true,
+    },
+  ],
+})
+
+const WidgetQueryWallet = t({
+  name: 'WidgetQueryWallet',
+  description: {
+    markdown: 'This object describes a TON wallet of the user, which is used in a query from a widget.',
+  },
+  fields: [
+    {
+      name: 'address',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Address of the wallet',
+      },
+      required: true,
+    },
+    {
+      name: 'amount',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Balance of the wallet, in the _smallest units_ of the cryptocurrency, as a decimal number',
+      },
+      required: true,
+    },
+    {
+      name: 'public_key',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Hex-encoded public key of the wallet; omitted if unknown',
+      },
+      required: false,
+    },
+    {
+      name: 'state_init',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Base64-encoded serialized StateInit of the wallet contract; omitted if and only if _public\\_key_ is omitted',
+      },
+      required: false,
+    },
+  ],
+})
+
+const WidgetQuery = t({
+  name: 'WidgetQuery',
+  description: {
+    markdown: 'This object represents an incoming query from a widget in a message sent by the bot or via the bot. Use [answerWidgetQuery](https://core.telegram.org/bots/api#answerwidgetquery) to answer the query. Each user can send at most 5 queries per 5 seconds to the bot from all its widgets.',
+  },
+  fields: [
+    {
+      name: 'id',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Unique identifier for this query',
+      },
+      required: true,
+    },
+    {
+      name: 'from',
+      type: {
+        type: 'api-type',
+        name: 'User',
+      },
+      description: {
+        markdown: 'Sender',
+      },
+      required: true,
+    },
+    {
+      name: 'chat',
+      type: {
+        type: 'api-type',
+        name: 'Chat',
+      },
+      description: {
+        markdown: 'Chat with the message containing the widget; omitted if the widget is in an inline message',
+      },
+      required: false,
+    },
+    {
+      name: 'message_id',
+      type: {
+        type: 'int32',
+      },
+      description: {
+        markdown: 'Identifier of the message containing the widget; omitted if the widget is in an inline message',
+      },
+      required: false,
+    },
+    {
+      name: 'inline_message_id',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Identifier of the inline message containing the widget',
+      },
+      required: false,
+    },
+    {
+      name: 'chat_instance',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Global identifier, uniquely corresponding to the chat to which the message with the widget was sent',
+      },
+      required: true,
+    },
+    {
+      name: 'chat_type',
+      type: {
+        type: 'union',
+        types: [
+          {
+            type: 'str',
+            literal: 'sender',
+          },
+          {
+            type: 'str',
+            literal: 'private',
+          },
+          {
+            type: 'str',
+            literal: 'group',
+          },
+          {
+            type: 'str',
+            literal: 'supergroup',
+          },
+          {
+            type: 'str',
+            literal: 'channel',
+          },
+        ],
+      },
+      description: {
+        markdown: 'For widgets in inline messages, type of the chat to which the message was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”.',
+      },
+      required: false,
+    },
+    {
+      name: 'type',
+      type: {
+        type: 'api-type',
+        name: 'WidgetQueryType',
+      },
+      description: {
+        markdown: 'Type of the query',
+      },
+      required: true,
+    },
+    {
+      name: 'data',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Data of the query, 1-64 bytes',
+      },
+      required: true,
+    },
+    {
+      name: 'widget_id',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Unique identifier of the shared widget, which sent the query; omitted if the widget isn\'t shared',
+      },
+      required: false,
+    },
+  ],
+})
+
+const SharedWidgetQuery = t({
+  name: 'SharedWidgetQuery',
+  description: {
+    markdown: 'This object represents an incoming query from a forwarded message with a shared widget created by the bot. Use [answerWidgetQuery](https://core.telegram.org/bots/api#answerwidgetquery) to answer the query. Each user can send at most 5 queries per 5 seconds to the bot from all its widgets.',
+  },
+  fields: [
+    {
+      name: 'id',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Unique identifier for this query',
+      },
+      required: true,
+    },
+    {
+      name: 'from',
+      type: {
+        type: 'api-type',
+        name: 'User',
+      },
+      description: {
+        markdown: 'Sender',
+      },
+      required: true,
+    },
+    {
+      name: 'type',
+      type: {
+        type: 'api-type',
+        name: 'WidgetQueryType',
+      },
+      description: {
+        markdown: 'Type of the query',
+      },
+      required: true,
+    },
+    {
+      name: 'data',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Data of the query, 1-64 bytes',
+      },
+      required: true,
+    },
+    {
+      name: 'widget_id',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Unique identifier of the shared widget, which sent the query',
+      },
+      required: true,
+    },
+  ],
+})
+
 const ForceReply = t({
   name: 'ForceReply',
   description: {
-    markdown: 'Upon receiving a message with this object, Telegram clients will display a reply interface to the user (act as if the user has selected the bot\'s message and tapped \'Reply\'). This can be extremely useful if you want to create user-friendly step-by-step interfaces without having to sacrifice [privacy mode](https://core.telegram.org/bots/features#privacy-mode). Not supported in channels and for messages sent on behalf of a user account.\n\n> **Example:** A [poll bot](https://t.me/PollBot) for groups runs in privacy mode (only receives commands, replies to its messages and mentions). There could be two ways to create a new poll:\n> \n> -   Explain the user how to send a command with parameters (e.g. /newpoll question answer1 answer2). May be appealing for hardcore users but lacks modern day polish.\n> -   Guide the user through a step-by-step process. \'Please send me your question\', \'Cool, now let\'s add the first answer option\', \'Great. Keep adding answer options, then send /done when you\'re ready\'.\n> \n> The last option is definitely more attractive. And if you use [ForceReply](https://core.telegram.org/bots/api#forcereply) in your bot\'s questions, it will receive the user\'s answers even if it only receives replies, commands and mentions - without any extra work for the user.',
+    markdown: 'Upon receiving a message with this object, Telegram clients will display a reply interface to the user (act as if the user has selected the bot\'s message and tapped \'Reply\'). This can be extremely useful if you want to create user-friendly step-by-step interfaces without having to sacrifice [privacy mode](https://core.telegram.org/bots/features#privacy-mode). Not supported in channels and for messages sent on behalf of a business account.\n\n> **Example:** A [poll bot](https://t.me/PollBot) for groups runs in privacy mode (only receives commands, replies to its messages and mentions). There could be two ways to create a new poll:\n> \n> -   Explain to the user how to send a command with parameters (e.g. /newpoll question answer1 answer2). May be appealing for hardcore users but lacks modern-day polish.\n> -   Guide the user through a step-by-step process. \'Please send me your question\', \'Cool, now let\'s add the first answer option\', \'Great. Keep adding answer options, then send /done when you\'re ready\'.\n> \n> The last option is definitely more attractive. And if you use [ForceReply](https://core.telegram.org/bots/api#forcereply) in your bot\'s questions, it will receive the user\'s answers even if it only receives replies, commands and mentions - without any extra work for the user.',
   },
   fields: [
     {
@@ -9209,7 +9941,7 @@ const ChatInviteLink = t({
         type: 'int32',
       },
       description: {
-        markdown: 'Point in time (Unix timestamp) when the link will expire or has been expired',
+        markdown: 'Point in time (Unix timestamp) when the link will expire or has expired',
       },
       required: false,
     },
@@ -10039,7 +10771,7 @@ const ChatMemberRestricted = t({
         type: 'bool',
       },
       description: {
-        markdown: '_True_, if the user is allowed to send animations, games, stickers and use inline bots',
+        markdown: '_True_, if the user is allowed to send animations, games, stickers, widgets and use inline bots',
       },
       required: true,
     },
@@ -10372,7 +11104,7 @@ const ChatPermissions = t({
         type: 'bool',
       },
       description: {
-        markdown: '_True_, if the user is allowed to send animations, games, stickers and use inline bots',
+        markdown: '_True_, if the user is allowed to send animations, games, stickers, widgets and use inline bots',
       },
       required: false,
     },
@@ -10623,7 +11355,7 @@ const BusinessOpeningHours = t({
 const UserRating = t({
   name: 'UserRating',
   description: {
-    markdown: 'This object describes the rating of a user based on their Telegram Star spendings.',
+    markdown: 'This object describes the rating of a user based on their Telegram Star spending.',
   },
   fields: [
     {
@@ -10632,7 +11364,7 @@ const UserRating = t({
         type: 'int32',
       },
       description: {
-        markdown: 'Current level of the user, indicating their reliability when purchasing digital goods and services. A higher level suggests a more trustworthy customer; a negative level is likely reason for concern.',
+        markdown: 'Current level of the user, indicating their reliability when purchasing digital goods and services. A higher level suggests a more trustworthy customer; a negative level is likely a reason for concern.',
       },
       required: true,
     },
@@ -10669,10 +11401,10 @@ const UserRating = t({
   ],
 })
 
-const StoryAreaPosition = t({
-  name: 'StoryAreaPosition',
+const AreaPosition = t({
+  name: 'AreaPosition',
   description: {
-    markdown: 'Describes the position of a clickable area within a story.',
+    markdown: 'Describes the position of a rectangle area on a story media or a TON wallet card.',
   },
   fields: [
     {
@@ -10681,7 +11413,7 @@ const StoryAreaPosition = t({
         type: 'float',
       },
       description: {
-        markdown: 'The abscissa of the area\'s center, as a percentage of the media width',
+        markdown: 'The abscissa of the area\'s center, as a percentage of the media or the card width',
       },
       required: true,
     },
@@ -10691,7 +11423,7 @@ const StoryAreaPosition = t({
         type: 'float',
       },
       description: {
-        markdown: 'The ordinate of the area\'s center, as a percentage of the media height',
+        markdown: 'The ordinate of the area\'s center, as a percentage of the media or the card height',
       },
       required: true,
     },
@@ -10701,7 +11433,7 @@ const StoryAreaPosition = t({
         type: 'float',
       },
       description: {
-        markdown: 'The width of the area\'s rectangle, as a percentage of the media width',
+        markdown: 'The width of the area\'s rectangle, as a percentage of the media or the card width',
       },
       required: true,
     },
@@ -10711,7 +11443,7 @@ const StoryAreaPosition = t({
         type: 'float',
       },
       description: {
-        markdown: 'The height of the area\'s rectangle, as a percentage of the media height',
+        markdown: 'The height of the area\'s rectangle, as a percentage of the media or the card height',
       },
       required: true,
     },
@@ -10731,7 +11463,436 @@ const StoryAreaPosition = t({
         type: 'float',
       },
       description: {
-        markdown: 'The radius of the rectangle corner rounding, as a percentage of the media width',
+        markdown: 'The radius of the rectangle corner rounding, as a percentage of the media or the card width',
+      },
+      required: true,
+    },
+  ],
+})
+
+const TonNft = t({
+  name: 'TonNft',
+  description: {
+    markdown: 'This object represents an NFT in the TON blockchain.',
+  },
+  fields: [
+    {
+      name: 'address',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Address of the NFT',
+      },
+      required: true,
+    },
+    {
+      name: 'collection_address',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Address of the collection to which the NFT belongs; omitted if unknown',
+      },
+      required: false,
+    },
+    {
+      name: 'index',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Index of the NFT among all NFTs from the collection as a decimal number',
+      },
+      required: true,
+    },
+    {
+      name: 'name',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Name of the NFT',
+      },
+      required: true,
+    },
+    {
+      name: 'description',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Description of the NFT',
+      },
+      required: true,
+    },
+    {
+      name: 'attributes',
+      type: {
+        type: 'array',
+        of: {
+          type: 'api-type',
+          name: 'TonNftAttribute',
+        },
+      },
+      description: {
+        markdown: 'Attributes of the NFT',
+      },
+      required: false,
+    },
+    {
+      name: 'gift',
+      type: {
+        type: 'api-type',
+        name: 'UniqueGift',
+      },
+      description: {
+        markdown: 'The unique gift corresponding to the NFT',
+      },
+      required: false,
+    },
+  ],
+})
+
+const TonNftAttribute = t({
+  name: 'TonNftAttribute',
+  description: {
+    markdown: 'This object represents an attribute of an NFT in the TON blockchain.',
+  },
+  fields: [
+    {
+      name: 'trait_type',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Trait type of the attribute',
+      },
+      required: true,
+    },
+    {
+      name: 'value',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Value of the attribute',
+      },
+      required: true,
+    },
+  ],
+})
+
+const TonWalletCardSticker = t({
+  name: 'TonWalletCardSticker',
+  description: {
+    markdown: 'This object describes a sticker on a TON wallet card.',
+  },
+  fields: [
+    {
+      name: 'position',
+      type: {
+        type: 'api-type',
+        name: 'AreaPosition',
+      },
+      description: {
+        markdown: 'Position of the sticker on the card',
+      },
+      required: true,
+    },
+    {
+      name: 'nft',
+      type: {
+        type: 'api-type',
+        name: 'TonNft',
+      },
+      description: {
+        markdown: 'The NFT shown as the sticker',
+      },
+      required: true,
+    },
+  ],
+})
+
+const TonWalletCard = t({
+  name: 'TonWalletCard',
+  description: {
+    markdown: 'This object describes a TON wallet card, which is shown on the profile page of a user to everyone.',
+  },
+  fields: [
+    {
+      name: 'address',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Address of the wallet',
+      },
+      required: true,
+    },
+    {
+      name: 'amount',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Balance of the wallet, in the _smallest units_ of the cryptocurrency, as a decimal number',
+      },
+      required: true,
+    },
+    {
+      name: 'stickers',
+      type: {
+        type: 'array',
+        of: {
+          type: 'api-type',
+          name: 'TonWalletCardSticker',
+        },
+      },
+      description: {
+        markdown: 'Stickers placed on the card',
+      },
+      required: true,
+    },
+    {
+      name: 'background_nft_address',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Address of the NFT of one of the stickers, whose colors must be used for the card background; omitted if the default background must be used',
+      },
+      required: false,
+    },
+  ],
+})
+
+const EmojiType = t({
+  name: 'EmojiType',
+  description: {
+    markdown: 'This object describes an emoji. Currently, it can be one of\n\n-   [EmojiTypeEmoji](https://core.telegram.org/bots/api#emojitypeemoji)\n-   [EmojiTypeCustomEmoji](https://core.telegram.org/bots/api#emojitypecustomemoji)',
+  },
+  oneOf: [
+    {
+      type: 'api-type',
+      name: 'EmojiTypeEmoji',
+    },
+    {
+      type: 'api-type',
+      name: 'EmojiTypeCustomEmoji',
+    },
+  ],
+})
+
+const EmojiTypeEmoji = t({
+  name: 'EmojiTypeEmoji',
+  description: {
+    markdown: 'A regular emoji.',
+  },
+  fields: [
+    {
+      name: 'type',
+      type: {
+        type: 'str',
+        literal: 'emoji',
+      },
+      description: {
+        markdown: 'Type of the emoji, always “emoji”',
+      },
+      required: true,
+    },
+    {
+      name: 'emoji',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'The emoji',
+      },
+      required: true,
+    },
+  ],
+})
+
+const EmojiTypeCustomEmoji = t({
+  name: 'EmojiTypeCustomEmoji',
+  description: {
+    markdown: 'A custom emoji.',
+  },
+  fields: [
+    {
+      name: 'type',
+      type: {
+        type: 'str',
+        literal: 'custom_emoji',
+      },
+      description: {
+        markdown: 'Type of the emoji, always “custom\\_emoji”',
+      },
+      required: true,
+    },
+    {
+      name: 'custom_emoji_id',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Identifier of the custom emoji. Use [getCustomEmojiStickers](https://core.telegram.org/bots/api#getcustomemojistickers) to get full information about the sticker.',
+      },
+      required: true,
+    },
+  ],
+})
+
+const ChatShareTheme = t({
+  name: 'ChatShareTheme',
+  description: {
+    markdown: 'This object describes the theme of the screen for sharing a link to a user or a chat. Currently, it can be one of\n\n-   [ChatShareThemeEmoji](https://core.telegram.org/bots/api#chatsharethemeemoji)\n-   [ChatShareThemeUniqueGift](https://core.telegram.org/bots/api#chatsharethemeuniquegift)',
+  },
+  oneOf: [
+    {
+      type: 'api-type',
+      name: 'ChatShareThemeEmoji',
+    },
+    {
+      type: 'api-type',
+      name: 'ChatShareThemeUniqueGift',
+    },
+  ],
+})
+
+const ChatShareThemeEmoji = t({
+  name: 'ChatShareThemeEmoji',
+  description: {
+    markdown: 'The theme with emoji placed on a background.',
+  },
+  fields: [
+    {
+      name: 'type',
+      type: {
+        type: 'str',
+        literal: 'emoji',
+      },
+      description: {
+        markdown: 'Type of the theme, always “emoji”',
+      },
+      required: true,
+    },
+    {
+      name: 'emojis',
+      type: {
+        type: 'array',
+        of: {
+          type: 'api-type',
+          name: 'EmojiType',
+        },
+      },
+      description: {
+        markdown: 'The emoji; 0-6 regular or custom emoji',
+      },
+      required: true,
+    },
+    {
+      name: 'background_backdrop_id',
+      type: {
+        type: 'int32',
+      },
+      description: {
+        markdown: 'Identifier of the backdrop used as the background; omitted if the default background is used. Use [getChatShareThemeBackdrops](https://core.telegram.org/bots/api#getchatsharethemebackdrops) to get details about the backdrop.',
+      },
+      required: false,
+    },
+  ],
+})
+
+const ChatShareThemeUniqueGift = t({
+  name: 'ChatShareThemeUniqueGift',
+  description: {
+    markdown: 'The theme based on a unique gift owned by the user or the chat.',
+  },
+  fields: [
+    {
+      name: 'type',
+      type: {
+        type: 'str',
+        literal: 'unique_gift',
+      },
+      description: {
+        markdown: 'Type of the theme, always “unique\\_gift”',
+      },
+      required: true,
+    },
+    {
+      name: 'gift',
+      type: {
+        type: 'api-type',
+        name: 'UniqueGift',
+      },
+      description: {
+        markdown: 'The gift',
+      },
+      required: true,
+    },
+  ],
+})
+
+const ChatShareThemeBackdrops = t({
+  name: 'ChatShareThemeBackdrops',
+  description: {
+    markdown: 'This object contains a list of backdrops, which can be used as the background of a theme of the screen for sharing a link to a user or a chat.',
+  },
+  fields: [
+    {
+      name: 'backdrops',
+      type: {
+        type: 'array',
+        of: {
+          type: 'api-type',
+          name: 'ChatShareThemeBackdrop',
+        },
+      },
+      description: {
+        markdown: 'The list of backdrops',
+      },
+      required: true,
+    },
+  ],
+})
+
+const ChatShareThemeBackdrop = t({
+  name: 'ChatShareThemeBackdrop',
+  description: {
+    markdown: 'This object describes a backdrop, which can be used as the background of a theme of the screen for sharing a link to a user or a chat.',
+  },
+  fields: [
+    {
+      name: 'id',
+      type: {
+        type: 'int32',
+      },
+      description: {
+        markdown: 'Unique identifier of the backdrop',
+      },
+      required: true,
+    },
+    {
+      name: 'name',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Name of the backdrop',
+      },
+      required: true,
+    },
+    {
+      name: 'colors',
+      type: {
+        type: 'api-type',
+        name: 'UniqueGiftBackdropColors',
+      },
+      description: {
+        markdown: 'Colors of the backdrop',
       },
       required: true,
     },
@@ -10911,7 +12072,7 @@ const StoryAreaTypeSuggestedReaction = t({
         type: 'bool',
       },
       description: {
-        markdown: 'Pass _True_ if reaction area corner is flipped',
+        markdown: 'Pass _True_ if the reaction area corner is flipped',
       },
       required: false,
     },
@@ -10971,7 +12132,7 @@ const StoryAreaTypeWeather = t({
         type: 'float',
       },
       description: {
-        markdown: 'Temperature, in degree Celsius',
+        markdown: 'Temperature, in degrees Celsius',
       },
       required: true,
     },
@@ -11038,7 +12199,7 @@ const StoryArea = t({
       name: 'position',
       type: {
         type: 'api-type',
-        name: 'StoryAreaPosition',
+        name: 'AreaPosition',
       },
       description: {
         markdown: 'Position of the area',
@@ -11610,7 +12771,7 @@ const Gift = t({
 const Gifts = t({
   name: 'Gifts',
   description: {
-    markdown: 'This object represent a list of gifts.',
+    markdown: 'This object represents a list of gifts.',
   },
   fields: [
     {
@@ -11731,7 +12892,7 @@ const UniqueGiftSymbol = t({
         type: 'int32',
       },
       description: {
-        markdown: 'The number of unique gifts that receive this model for every 1000 gifts upgraded',
+        markdown: 'The number of unique gifts that receive this symbol for every 1000 gifts upgraded',
       },
       required: true,
     },
@@ -11988,7 +13149,7 @@ const UniqueGift = t({
         literal: true,
       },
       description: {
-        markdown: '_True_, if the original regular gift was exclusively purchaseable by Telegram Premium subscribers',
+        markdown: '_True_, if the original regular gift was exclusively purchasable by Telegram Premium subscribers',
       },
       required: false,
     },
@@ -13274,7 +14435,7 @@ const ChatBoostSourceGiftCode = t({
         name: 'User',
       },
       description: {
-        markdown: 'User for which the gift code was created',
+        markdown: 'User for whom the gift code was created',
       },
       required: true,
     },
@@ -13996,7 +15157,7 @@ const InputMediaAnimation = t({
         type: 'str',
       },
       description: {
-        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can be only uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
+        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can only be uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
       },
       required: false,
     },
@@ -14134,7 +15295,7 @@ const InputMediaAudio = t({
         type: 'str',
       },
       description: {
-        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can be only uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
+        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can only be uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
       },
       required: false,
     },
@@ -14252,7 +15413,7 @@ const InputMediaDocument = t({
         type: 'str',
       },
       description: {
-        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can be only uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
+        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can only be uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
       },
       required: false,
     },
@@ -14771,7 +15932,7 @@ const InputMediaVideo = t({
         type: 'str',
       },
       description: {
-        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can be only uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
+        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can only be uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
       },
       required: false,
     },
@@ -14928,7 +16089,7 @@ const InputMediaVoiceNote = t({
         type: 'str',
       },
       description: {
-        markdown: 'File to send. Pass a file\\_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "attach://<file\\_attach\\_name>" to upload a new one using multipart/form-data under <file\\_attach\\_name> name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
+        markdown: 'File to send. Pass a file\\_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file\\_attach\\_name>” to upload a new one using multipart/form-data under <file\\_attach\\_name> name. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
       },
       required: true,
     },
@@ -15116,7 +16277,7 @@ const InputPaidMediaVideo = t({
         type: 'str',
       },
       description: {
-        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can be only uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
+        markdown: 'Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail\'s width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can\'t be reused and can only be uploaded as a new file, so you can pass “attach://<file\\_attach\\_name>” if the thumbnail was uploaded using multipart/form-data under <file\\_attach\\_name>. [More information on Sending Files »](https://core.telegram.org/bots/api#sending-files)',
       },
       required: false,
     },
@@ -15672,7 +16833,7 @@ const MaskPosition = t({
         type: 'float',
       },
       description: {
-        markdown: 'Shift by X-axis measured in widths of the mask scaled to the face size, from left to right. For example, choosing -1.0 will place mask just to the left of the default mask position.',
+        markdown: 'Shift by X-axis measured in widths of the mask scaled to the face size, from left to right. For example, choosing -1.0 will place the mask just to the left of the default mask position.',
       },
       required: true,
     },
@@ -15772,7 +16933,7 @@ const InputSticker = t({
         },
       },
       description: {
-        markdown: 'List of 0-20 search keywords for the sticker with total length of up to 64 characters. For “regular” and “custom\\_emoji” stickers only.',
+        markdown: 'List of 0-20 search keywords for the sticker with a total length of up to 64 characters. For “regular” and “custom\\_emoji” stickers only.',
       },
       required: false,
     },
@@ -15838,7 +16999,7 @@ const InputRichMessage = t({
         type: 'str',
       },
       description: {
-        markdown: 'Content of the rich message to send described using HTML formatting. See [rich message formatting options](https://core.telegram.org/bots/api#rich-message-formatting-options) for more details. Use _media_ field to specify the media used in the message.',
+        markdown: 'Content of the rich message to send described using HTML formatting. See [rich message formatting options](https://core.telegram.org/bots/api#rich-message-formatting-options) for more details. Use the _media_ field to specify the media used in the message.',
       },
       required: false,
     },
@@ -15848,7 +17009,7 @@ const InputRichMessage = t({
         type: 'str',
       },
       description: {
-        markdown: 'Content of the rich message to send described using Markdown formatting. See [rich message formatting options](https://core.telegram.org/bots/api#rich-message-formatting-options) for more details. Use _media_ field to specify the media used in the message.',
+        markdown: 'Content of the rich message to send described using Markdown formatting. See [rich message formatting options](https://core.telegram.org/bots/api#rich-message-formatting-options) for more details. Use the _media_ field to specify the media used in the message.',
       },
       required: false,
     },
@@ -16072,7 +17233,7 @@ const RichMessageButton = t({
 const RichText = t({
   name: 'RichText',
   description: {
-    markdown: 'This object represents a rich formatted text. Currently, it can be either a String for plain text, an Array of [RichText](https://core.telegram.org/bots/api#richtext), or any of the following types:\n\n-   [RichTextBold](https://core.telegram.org/bots/api#richtextbold)\n-   [RichTextItalic](https://core.telegram.org/bots/api#richtextitalic)\n-   [RichTextUnderline](https://core.telegram.org/bots/api#richtextunderline)\n-   [RichTextStrikethrough](https://core.telegram.org/bots/api#richtextstrikethrough)\n-   [RichTextSpoiler](https://core.telegram.org/bots/api#richtextspoiler)\n-   [RichTextDateTime](https://core.telegram.org/bots/api#richtextdatetime)\n-   [RichTextTextMention](https://core.telegram.org/bots/api#richtexttextmention)\n-   [RichTextSubscript](https://core.telegram.org/bots/api#richtextsubscript)\n-   [RichTextSuperscript](https://core.telegram.org/bots/api#richtextsuperscript)\n-   [RichTextMarked](https://core.telegram.org/bots/api#richtextmarked)\n-   [RichTextCode](https://core.telegram.org/bots/api#richtextcode)\n-   [RichTextCustomEmoji](https://core.telegram.org/bots/api#richtextcustomemoji)\n-   [RichTextMathematicalExpression](https://core.telegram.org/bots/api#richtextmathematicalexpression)\n-   [RichTextUrl](https://core.telegram.org/bots/api#richtexturl)\n-   [RichTextEmailAddress](https://core.telegram.org/bots/api#richtextemailaddress)\n-   [RichTextPhoneNumber](https://core.telegram.org/bots/api#richtextphonenumber)\n-   [RichTextBankCardNumber](https://core.telegram.org/bots/api#richtextbankcardnumber)\n-   [RichTextMention](https://core.telegram.org/bots/api#richtextmention)\n-   [RichTextHashtag](https://core.telegram.org/bots/api#richtexthashtag)\n-   [RichTextCashtag](https://core.telegram.org/bots/api#richtextcashtag)\n-   [RichTextBotCommand](https://core.telegram.org/bots/api#richtextbotcommand)\n-   [RichTextButton](https://core.telegram.org/bots/api#richtextbutton)\n-   [RichTextAnchor](https://core.telegram.org/bots/api#richtextanchor)\n-   [RichTextAnchorLink](https://core.telegram.org/bots/api#richtextanchorlink)\n-   [RichTextReference](https://core.telegram.org/bots/api#richtextreference)\n-   [RichTextReferenceLink](https://core.telegram.org/bots/api#richtextreferencelink)',
+    markdown: 'This object represents a rich formatted text. Currently, it can be either a String for plain text, an Array of [RichText](https://core.telegram.org/bots/api#richtext), or any of the following types:\n\n-   [RichTextBold](https://core.telegram.org/bots/api#richtextbold)\n-   [RichTextItalic](https://core.telegram.org/bots/api#richtextitalic)\n-   [RichTextUnderline](https://core.telegram.org/bots/api#richtextunderline)\n-   [RichTextStrikethrough](https://core.telegram.org/bots/api#richtextstrikethrough)\n-   [RichTextSpoiler](https://core.telegram.org/bots/api#richtextspoiler)\n-   [RichTextDateTime](https://core.telegram.org/bots/api#richtextdatetime)\n-   [RichTextTextMention](https://core.telegram.org/bots/api#richtexttextmention)\n-   [RichTextSubscript](https://core.telegram.org/bots/api#richtextsubscript)\n-   [RichTextSuperscript](https://core.telegram.org/bots/api#richtextsuperscript)\n-   [RichTextMarked](https://core.telegram.org/bots/api#richtextmarked)\n-   [RichTextCode](https://core.telegram.org/bots/api#richtextcode)\n-   [RichTextCustomEmoji](https://core.telegram.org/bots/api#richtextcustomemoji)\n-   [RichTextMathematicalExpression](https://core.telegram.org/bots/api#richtextmathematicalexpression)\n-   [RichTextUrl](https://core.telegram.org/bots/api#richtexturl)\n-   [RichTextEmailAddress](https://core.telegram.org/bots/api#richtextemailaddress)\n-   [RichTextPhoneNumber](https://core.telegram.org/bots/api#richtextphonenumber)\n-   [RichTextBankCardNumber](https://core.telegram.org/bots/api#richtextbankcardnumber)\n-   [RichTextTonAddress](https://core.telegram.org/bots/api#richtexttonaddress)\n-   [RichTextMention](https://core.telegram.org/bots/api#richtextmention)\n-   [RichTextHashtag](https://core.telegram.org/bots/api#richtexthashtag)\n-   [RichTextCashtag](https://core.telegram.org/bots/api#richtextcashtag)\n-   [RichTextBotCommand](https://core.telegram.org/bots/api#richtextbotcommand)\n-   [RichTextButton](https://core.telegram.org/bots/api#richtextbutton)\n-   [RichTextAnchor](https://core.telegram.org/bots/api#richtextanchor)\n-   [RichTextAnchorLink](https://core.telegram.org/bots/api#richtextanchorlink)\n-   [RichTextReference](https://core.telegram.org/bots/api#richtextreference)\n-   [RichTextReferenceLink](https://core.telegram.org/bots/api#richtextreferencelink)',
   },
   oneOf: [
     {
@@ -16152,6 +17313,10 @@ const RichText = t({
     {
       type: 'api-type',
       name: 'RichTextBankCardNumber',
+    },
+    {
+      type: 'api-type',
+      name: 'RichTextTonAddress',
     },
     {
       type: 'api-type',
@@ -16798,6 +17963,47 @@ const RichTextBankCardNumber = t({
   ],
 })
 
+const RichTextTonAddress = t({
+  name: 'RichTextTonAddress',
+  description: {
+    markdown: 'An address in the TON blockchain.',
+  },
+  fields: [
+    {
+      name: 'type',
+      type: {
+        type: 'str',
+        literal: 'ton_address',
+      },
+      description: {
+        markdown: 'Type of the rich text, always “ton\\_address”',
+      },
+      required: true,
+    },
+    {
+      name: 'text',
+      type: {
+        type: 'api-type',
+        name: 'RichText',
+      },
+      description: {
+        markdown: 'Text of the address',
+      },
+      required: true,
+    },
+    {
+      name: 'address',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'The address',
+      },
+      required: true,
+    },
+  ],
+})
+
 const RichTextMention = t({
   name: 'RichTextMention',
   description: {
@@ -17057,7 +18263,7 @@ const RichTextAnchorLink = t({
         type: 'str',
       },
       description: {
-        markdown: 'The name of the anchor. If the name is empty, then the link brings back to the top of the message.',
+        markdown: 'The name of the anchor. If the name is empty, then the link brings the user back to the top of the message.',
       },
       required: true,
     },
@@ -17784,7 +18990,7 @@ const RichBlockBlockQuotation = t({
 const RichBlockExpandableBlockQuotation = t({
   name: 'RichBlockExpandableBlockQuotation',
   description: {
-    markdown: 'A block quotation, corresponding to the HTML tag `<blockquote>` with custom attribute `"expandable"`.',
+    markdown: 'A block quotation, corresponding to the HTML tag `<blockquote>` with the custom attribute `"expandable"`.',
   },
   fields: [
     {
@@ -17799,10 +19005,13 @@ const RichBlockExpandableBlockQuotation = t({
       required: true,
     },
     {
-      name: 'text',
+      name: 'blocks',
       type: {
-        type: 'api-type',
-        name: 'RichText',
+        type: 'array',
+        of: {
+          type: 'api-type',
+          name: 'RichBlock',
+        },
       },
       description: {
         markdown: 'Content of the block',
@@ -18513,7 +19722,7 @@ const RichBlockVoiceNote = t({
 const RichBlockThinking = t({
   name: 'RichBlockThinking',
   description: {
-    markdown: 'A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>`. The block may be used only in [sendRichMessageDraft](https://core.telegram.org/bots/api#sendrichmessagedraft), therefore it can\'t be received in messages. See [](https://t.me/addemoji/AIActions)[https://t.me/addemoji/AIActions](https://t.me/addemoji/AIActions) for examples of custom emoji that are recommended for usage in the block.',
+    markdown: 'A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>`. The block may be used only in [sendRichMessageDraft](https://core.telegram.org/bots/api#sendrichmessagedraft); therefore, it can\'t be received in messages. See [](https://t.me/addemoji/AIActions)[https://t.me/addemoji/AIActions](https://t.me/addemoji/AIActions) for examples of custom emoji that are recommended for usage in the block.',
   },
   fields: [
     {
@@ -19039,7 +20248,7 @@ const InputRichBlockBlockQuotation = t({
 const InputRichBlockExpandableBlockQuotation = t({
   name: 'InputRichBlockExpandableBlockQuotation',
   description: {
-    markdown: 'A block quotation, corresponding to the HTML tag `<blockquote>` with custom attribute `"expandable"`.',
+    markdown: 'A block quotation, corresponding to the HTML tag `<blockquote>` with the custom attribute `"expandable"`.',
   },
   fields: [
     {
@@ -19054,10 +20263,13 @@ const InputRichBlockExpandableBlockQuotation = t({
       required: true,
     },
     {
-      name: 'text',
+      name: 'blocks',
       type: {
-        type: 'api-type',
-        name: 'RichText',
+        type: 'array',
+        of: {
+          type: 'api-type',
+          name: 'InputRichBlock',
+        },
       },
       description: {
         markdown: 'Content of the block',
@@ -19732,7 +20944,7 @@ const InputRichBlockVoiceNote = t({
 const InputRichBlockThinking = t({
   name: 'InputRichBlockThinking',
   description: {
-    markdown: 'A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>`. The block may be used only in [sendRichMessageDraft](https://core.telegram.org/bots/api#sendrichmessagedraft), therefore it can\'t be received in messages. See [](https://t.me/addemoji/AIActions)[https://t.me/addemoji/AIActions](https://t.me/addemoji/AIActions) for examples of custom emoji that are recommended for usage in the block.',
+    markdown: 'A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>`. The block may be used only in [sendRichMessageDraft](https://core.telegram.org/bots/api#sendrichmessagedraft); therefore, it can\'t be received in messages. See [](https://t.me/addemoji/AIActions)[https://t.me/addemoji/AIActions](https://t.me/addemoji/AIActions) for examples of custom emoji that are recommended for usage in the block.',
   },
   fields: [
     {
@@ -19835,7 +21047,7 @@ const InlineQuery = t({
         ],
       },
       description: {
-        markdown: 'Type of the chat from which the inline query was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”. The chat type should be always known for requests sent from official clients and most third-party clients, unless the request was sent from a secret chat.',
+        markdown: 'Type of the chat from which the inline query was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”. The chat type should always be known for requests sent from official clients and most third-party clients, unless the request was sent from a secret chat.',
       },
       required: false,
     },
@@ -19846,7 +21058,7 @@ const InlineQuery = t({
         name: 'Location',
       },
       description: {
-        markdown: 'Sender location, only for bots that request user location',
+        markdown: 'Sender location, only for bots that enabled user location requests via [@BotFather](https://t.me/botfather) or using the parameter _needs\\_inline\\_query\\_location_ of the method [setMySettings](https://core.telegram.org/bots/api#setmysettings)',
       },
       required: false,
     },
@@ -20097,7 +21309,7 @@ const InlineQueryResultArticle = t({
 const InlineQueryResultPhoto = t({
   name: 'InlineQueryResultPhoto',
   description: {
-    markdown: 'Represents a link to a photo. By default, this photo will be sent by the user with optional caption. Alternatively, you can use _input\\_message\\_content_ to send a message with the specified content instead of the photo.',
+    markdown: 'Represents a link to a photo. By default, this photo will be sent by the user with an optional caption. Alternatively, you can use _input\\_message\\_content_ to send a message with the specified content instead of the photo.',
   },
   fields: [
     {
@@ -20267,7 +21479,7 @@ const InlineQueryResultPhoto = t({
 const InlineQueryResultGif = t({
   name: 'InlineQueryResultGif',
   description: {
-    markdown: 'Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with optional caption. Alternatively, you can use _input\\_message\\_content_ to send a message with the specified content instead of the animation.',
+    markdown: 'Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use _input\\_message\\_content_ to send a message with the specified content instead of the animation.',
   },
   fields: [
     {
@@ -20461,7 +21673,7 @@ const InlineQueryResultGif = t({
 const InlineQueryResultMpeg4Gif = t({
   name: 'InlineQueryResultMpeg4Gif',
   description: {
-    markdown: 'Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with optional caption. Alternatively, you can use _input\\_message\\_content_ to send a message with the specified content instead of the animation.',
+    markdown: 'Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with an optional caption. Alternatively, you can use _input\\_message\\_content_ to send a message with the specified content instead of the animation.',
   },
   fields: [
     {
@@ -20845,7 +22057,7 @@ const InlineQueryResultVideo = t({
         name: 'InputMessageContent',
       },
       description: {
-        markdown: 'Content of the message to be sent instead of the video. This field is **required** if InlineQueryResultVideo is used to send an HTML-page as a result (e.g., a YouTube video).',
+        markdown: 'Content of the message to be sent instead of the video. This field is **required** if InlineQueryResultVideo is used to send an HTML page as a result (e.g., a YouTube video).',
       },
       required: false,
     },
@@ -20995,7 +22207,7 @@ const InlineQueryResultAudio = t({
 const InlineQueryResultVoice = t({
   name: 'InlineQueryResultVoice',
   description: {
-    markdown: 'Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use _input\\_message\\_content_ to send a message with the specified content instead of the the voice message.',
+    markdown: 'Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use _input\\_message\\_content_ to send a message with the specified content instead of the voice message.',
   },
   fields: [
     {
@@ -21932,7 +23144,7 @@ const InlineQueryResultCachedPhoto = t({
 const InlineQueryResultCachedGif = t({
   name: 'InlineQueryResultCachedGif',
   description: {
-    markdown: 'Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use _input\\_message\\_content_ to send a message with specified content instead of the animation.',
+    markdown: 'Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use _input\\_message\\_content_ to send a message with the specified content instead of the animation.',
   },
   fields: [
     {
@@ -22754,7 +23966,7 @@ const InlineQueryResultCachedAudio = t({
 const InputMessageContent = t({
   name: 'InputMessageContent',
   description: {
-    markdown: 'This object represents the content of a message to be sent as a result of an inline query. Telegram clients currently support the following types:\n\n-   [InputTextMessageContent](https://core.telegram.org/bots/api#inputtextmessagecontent)\n-   [InputRichMessageContent](https://core.telegram.org/bots/api#inputrichmessagecontent)\n-   [InputLocationMessageContent](https://core.telegram.org/bots/api#inputlocationmessagecontent)\n-   [InputVenueMessageContent](https://core.telegram.org/bots/api#inputvenuemessagecontent)\n-   [InputContactMessageContent](https://core.telegram.org/bots/api#inputcontactmessagecontent)\n-   [InputInvoiceMessageContent](https://core.telegram.org/bots/api#inputinvoicemessagecontent)',
+    markdown: 'This object represents the content of a message to be sent as a result of an inline query. Telegram clients currently support the following types:\n\n-   [InputTextMessageContent](https://core.telegram.org/bots/api#inputtextmessagecontent)\n-   [InputRichMessageContent](https://core.telegram.org/bots/api#inputrichmessagecontent)\n-   [InputLocationMessageContent](https://core.telegram.org/bots/api#inputlocationmessagecontent)\n-   [InputVenueMessageContent](https://core.telegram.org/bots/api#inputvenuemessagecontent)\n-   [InputContactMessageContent](https://core.telegram.org/bots/api#inputcontactmessagecontent)\n-   [InputInvoiceMessageContent](https://core.telegram.org/bots/api#inputinvoicemessagecontent)\n-   [InputWidgetMessageContent](https://core.telegram.org/bots/api#inputwidgetmessagecontent)\n-   [InputSharedWidgetMessageContent](https://core.telegram.org/bots/api#inputsharedwidgetmessagecontent)',
   },
   oneOf: [
     {
@@ -22780,6 +23992,14 @@ const InputMessageContent = t({
     {
       type: 'api-type',
       name: 'InputInvoiceMessageContent',
+    },
+    {
+      type: 'api-type',
+      name: 'InputWidgetMessageContent',
+    },
+    {
+      type: 'api-type',
+      name: 'InputSharedWidgetMessageContent',
     },
   ],
 })
@@ -23111,7 +24331,7 @@ const InputInvoiceMessageContent = t({
         type: 'str',
       },
       description: {
-        markdown: 'Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes.',
+        markdown: 'Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.',
       },
       required: true,
     },
@@ -23155,7 +24375,7 @@ const InputInvoiceMessageContent = t({
         type: 'int32',
       },
       description: {
-        markdown: 'The maximum accepted amount for tips in the _smallest units_ of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the _exp_ parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90).',
+        markdown: 'The maximum accepted amount for tips in the _smallest units_ of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the _exp_ parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in [Telegram Stars](https://t.me/BotNews/90).',
       },
       required: false,
     },
@@ -23168,7 +24388,7 @@ const InputInvoiceMessageContent = t({
         },
       },
       description: {
-        markdown: 'An array of suggested amounts of tip in the _smallest units_ of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed _max\\_tip\\_amount_.',
+        markdown: 'An array of suggested amounts of tips in the _smallest units_ of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed _max\\_tip\\_amount_.',
       },
       required: false,
     },
@@ -23295,10 +24515,234 @@ const InputInvoiceMessageContent = t({
   ],
 })
 
+const InputWidgetMessageContent = t({
+  name: 'InputWidgetMessageContent',
+  description: {
+    markdown: 'Represents the [content](https://core.telegram.org/bots/api#inputmessagecontent) of a message with an [HTML widget](https://core.telegram.org/bots/widgets) to be sent as the result of an inline query. Currently, widgets can\'t be sent in response to inline queries in the production environment.',
+  },
+  fields: [
+    {
+      name: 'html',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level.',
+      },
+      required: true,
+    },
+    {
+      name: 'width',
+      type: {
+        type: 'int32',
+      },
+      description: {
+        markdown: 'Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble.',
+      },
+      required: false,
+    },
+    {
+      name: 'height',
+      type: {
+        type: 'int32',
+      },
+      description: {
+        markdown: 'Height of the widget in logical pixels; omit if the height of the widget isn\'t fixed. The height is clamped by the app to the range 50-600.',
+      },
+      required: false,
+    },
+    {
+      name: 'public_data',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Public data of the widget, 0-1024 bytes, which will be available wherever the widget is shown. If the widget is shared, then all messages with it will have the same public data.',
+      },
+      required: false,
+    },
+    {
+      name: 'chat_data',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Data of the widget, which is specific to the message, 0-1024 bytes',
+      },
+      required: false,
+    },
+    {
+      name: 'caption',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Widget caption, 0-1024 characters after entities parsing',
+      },
+      required: false,
+    },
+    {
+      name: 'parse_mode',
+      type: {
+        type: 'union',
+        types: [
+          {
+            type: 'str',
+            literal: 'HTML',
+          },
+          {
+            type: 'str',
+            literal: 'MarkdownV2',
+          },
+          {
+            type: 'str',
+            literal: 'Markdown',
+          },
+        ],
+      },
+      description: {
+        markdown: 'Mode for parsing entities in the widget caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details.',
+      },
+      required: false,
+    },
+    {
+      name: 'caption_entities',
+      type: {
+        type: 'array',
+        of: {
+          type: 'api-type',
+          name: 'MessageEntity',
+        },
+      },
+      description: {
+        markdown: 'List of special entities that appear in the caption, which can be specified instead of _parse\\_mode_',
+      },
+      required: false,
+    },
+    {
+      name: 'show_caption_above_media',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ if the caption must be shown above the widget',
+      },
+      required: false,
+    },
+    {
+      name: 'allow_queries',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to allow the widget to send queries to the bot',
+      },
+      required: false,
+    },
+    {
+      name: 'is_shared',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ to create a shared widget. Each message sent from the result creates a separate shared widget, whose identifier is received by the bot only in the field _widget\\_id_ of queries from the widget. To send an existing shared widget in response to an inline query, use [InputSharedWidgetMessageContent](https://core.telegram.org/bots/api#inputsharedwidgetmessagecontent) instead.',
+      },
+      required: false,
+    },
+  ],
+})
+
+const InputSharedWidgetMessageContent = t({
+  name: 'InputSharedWidgetMessageContent',
+  description: {
+    markdown: 'Represents the [content](https://core.telegram.org/bots/api#inputmessagecontent) of a message with a shared widget to be sent as the result of an inline query. Currently, widgets can\'t be sent in response to inline queries in the production environment.',
+  },
+  fields: [
+    {
+      name: 'widget_id',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Unique identifier of the shared widget created by the bot',
+      },
+      required: true,
+    },
+    {
+      name: 'chat_data',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Data of the widget, which is specific to the message, 0-1024 bytes',
+      },
+      required: false,
+    },
+    {
+      name: 'caption',
+      type: {
+        type: 'str',
+      },
+      description: {
+        markdown: 'Widget caption, 0-1024 characters after entities parsing',
+      },
+      required: false,
+    },
+    {
+      name: 'parse_mode',
+      type: {
+        type: 'union',
+        types: [
+          {
+            type: 'str',
+            literal: 'HTML',
+          },
+          {
+            type: 'str',
+            literal: 'MarkdownV2',
+          },
+          {
+            type: 'str',
+            literal: 'Markdown',
+          },
+        ],
+      },
+      description: {
+        markdown: 'Mode for parsing entities in the widget caption. See [formatting options](https://core.telegram.org/bots/api#formatting-options) for more details.',
+      },
+      required: false,
+    },
+    {
+      name: 'caption_entities',
+      type: {
+        type: 'array',
+        of: {
+          type: 'api-type',
+          name: 'MessageEntity',
+        },
+      },
+      description: {
+        markdown: 'List of special entities that appear in the caption, which can be specified instead of _parse\\_mode_',
+      },
+      required: false,
+    },
+    {
+      name: 'show_caption_above_media',
+      type: {
+        type: 'bool',
+      },
+      description: {
+        markdown: 'Pass _True_ if the caption must be shown above the widget',
+      },
+      required: false,
+    },
+  ],
+})
+
 const ChosenInlineResult = t({
   name: 'ChosenInlineResult',
   description: {
-    markdown: 'Represents a [result](https://core.telegram.org/bots/api#inlinequeryresult) of an inline query that was chosen by the user and sent to their chat partner.\n\n**Note:** It is necessary to enable [inline feedback](https://core.telegram.org/bots/inline#collecting-feedback) via [@BotFather](https://t.me/botfather) in order to receive these objects in updates.',
+    markdown: 'Represents a [result](https://core.telegram.org/bots/api#inlinequeryresult) of an inline query that was chosen by the user and sent to their chat partner.\n\n**Note:** It is necessary to enable [inline feedback](https://core.telegram.org/bots/inline#collecting-feedback) via [@BotFather](https://t.me/botfather) or using the parameter _inline\\_feedback\\_share\\_denominator_ of the method [setMySettings](https://core.telegram.org/bots/api#setmysettings) in order to receive these objects in updates.',
   },
   fields: [
     {
@@ -23329,7 +24773,7 @@ const ChosenInlineResult = t({
         name: 'Location',
       },
       description: {
-        markdown: 'Sender location, only for bots that require user location',
+        markdown: 'Sender location, only for bots that enabled user location requests via [@BotFather](https://t.me/botfather) or using the parameter _needs\\_inline\\_query\\_location_ of the method [setMySettings](https://core.telegram.org/bots/api#setmysettings)',
       },
       required: false,
     },
@@ -23339,7 +24783,7 @@ const ChosenInlineResult = t({
         type: 'str',
       },
       description: {
-        markdown: 'Identifier of the sent inline message. Available only if there is an [inline keyboard](https://core.telegram.org/bots/api#inlinekeyboardmarkup) attached to the message. Will be also received in [callback queries](https://core.telegram.org/bots/api#callbackquery) and can be used to [edit](https://core.telegram.org/bots/api#updating-messages) the message.',
+        markdown: 'Identifier of the sent inline message. Available only if there is an [inline keyboard](https://core.telegram.org/bots/api#inlinekeyboardmarkup) attached to the message. Will also be received in [callback queries](https://core.telegram.org/bots/api#callbackquery) and can be used to [edit](https://core.telegram.org/bots/api#updating-messages) the message.',
       },
       required: false,
     },
@@ -23378,7 +24822,7 @@ const LabeledPrice = t({
         type: 'int32',
       },
       description: {
-        markdown: 'Price of the product in the _smallest units_ of the [currency](https://core.telegram.org/bots/payments#supported-currencies) (integer, **not** float/double). For example, for a price of `US$ 1.45` pass `amount = 145`. See the _exp_ parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).',
+        markdown: 'Price of the product in the _smallest units_ of the [currency](https://core.telegram.org/bots/payments#supported-currencies) (integer, **not** float/double). For example, for a price of `US$ 1.45` pass `amount = 145`. See the _exp_ parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).',
       },
       required: true,
     },
@@ -23437,7 +24881,7 @@ const Invoice = t({
         type: 'int32',
       },
       description: {
-        markdown: 'Total price in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45` pass `amount = 145`. See the _exp_ parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).',
+        markdown: 'Total price in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the _exp_ parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).',
       },
       required: true,
     },
@@ -23628,7 +25072,7 @@ const SuccessfulPayment = t({
         type: 'int32',
       },
       description: {
-        markdown: 'Total price in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45` pass `amount = 145`. See the _exp_ parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).',
+        markdown: 'Total price in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the _exp_ parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).',
       },
       required: true,
     },
@@ -23741,7 +25185,7 @@ const RefundedPayment = t({
         type: 'int32',
       },
       description: {
-        markdown: 'Total refunded price in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the _exp_ parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).',
+        markdown: 'Total refunded price in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the _exp_ parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).',
       },
       required: true,
     },
@@ -23822,7 +25266,7 @@ const ShippingQuery = t({
         name: 'ShippingAddress',
       },
       description: {
-        markdown: 'User specified shipping address',
+        markdown: 'User-specified shipping address',
       },
       required: true,
     },
@@ -23872,7 +25316,7 @@ const PreCheckoutQuery = t({
         type: 'int32',
       },
       description: {
-        markdown: 'Total price in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45` pass `amount = 145`. See the _exp_ parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json), it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).',
+        markdown: 'Total price in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the _exp_ parameter in [currencies.json](https://core.telegram.org/bots/payments/currencies.json); it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).',
       },
       required: true,
     },
@@ -24572,7 +26016,7 @@ const PassportData = t({
         },
       },
       description: {
-        markdown: 'Array with information about documents and other Telegram Passport elements that was shared with the bot',
+        markdown: 'Array with information shared with the bot about documents and other Telegram Passport elements',
       },
       required: true,
     },
@@ -25054,7 +26498,7 @@ const PassportElementErrorFrontSide = t({
 const PassportElementErrorReverseSide = t({
   name: 'PassportElementErrorReverseSide',
   description: {
-    markdown: 'Represents an issue with the reverse side of a document. The error is considered resolved when the file with reverse side of the document changes.',
+    markdown: 'Represents an issue with the reverse side of a document. The error is considered resolved when the file with the reverse side of the document changes.',
   },
   fields: [
     {
@@ -25417,7 +26861,7 @@ const PassportElementErrorTranslationFile = t({
 const PassportElementErrorTranslationFiles = t({
   name: 'PassportElementErrorTranslationFiles',
   description: {
-    markdown: 'Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation change.',
+    markdown: 'Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation changes.',
   },
   fields: [
     {
@@ -25558,7 +27002,7 @@ const PassportElementErrorUnspecified = t({
 const Game = t({
   name: 'Game',
   description: {
-    markdown: 'This object represents a game. Use BotFather to create and edit games, their short names will act as unique identifiers.',
+    markdown: 'This object represents a game. Use BotFather to create and edit games; their short names will act as unique identifiers.',
   },
   fields: [
     {
@@ -25690,6 +27134,7 @@ const GameHighScore = t({
 export const types = {
   Update,
   WebhookInfo,
+  BotFullInfo,
   User,
   Chat,
   ChatFullInfo,
@@ -25717,6 +27162,7 @@ export const types = {
   Video,
   VideoNote,
   Voice,
+  Widget,
   PaidMediaInfo,
   PaidMedia,
   PaidMediaLivePhoto,
@@ -25785,6 +27231,8 @@ export const types = {
   SuggestedPostDeclined,
   SuggestedPostPaid,
   SuggestedPostRefunded,
+  PaidMessagesWaived,
+  TonWalletTransfer,
   GiveawayCreated,
   Giveaway,
   GiveawayWinners,
@@ -25812,6 +27260,13 @@ export const types = {
   CopyTextButton,
   DisabledButton,
   CallbackQuery,
+  WidgetQueryType,
+  WidgetQueryTypeData,
+  WidgetQueryTypeSignData,
+  WidgetQueryTypeSentTransaction,
+  WidgetQueryWallet,
+  WidgetQuery,
+  SharedWidgetQuery,
   ForceReply,
   Community,
   ChatPhoto,
@@ -25833,7 +27288,19 @@ export const types = {
   BusinessOpeningHoursInterval,
   BusinessOpeningHours,
   UserRating,
-  StoryAreaPosition,
+  AreaPosition,
+  TonNft,
+  TonNftAttribute,
+  TonWalletCardSticker,
+  TonWalletCard,
+  EmojiType,
+  EmojiTypeEmoji,
+  EmojiTypeCustomEmoji,
+  ChatShareTheme,
+  ChatShareThemeEmoji,
+  ChatShareThemeUniqueGift,
+  ChatShareThemeBackdrops,
+  ChatShareThemeBackdrop,
   LocationAddress,
   StoryAreaType,
   StoryAreaTypeLocation,
@@ -25951,6 +27418,7 @@ export const types = {
   RichTextEmailAddress,
   RichTextPhoneNumber,
   RichTextBankCardNumber,
+  RichTextTonAddress,
   RichTextMention,
   RichTextHashtag,
   RichTextCashtag,
@@ -26044,6 +27512,8 @@ export const types = {
   InputVenueMessageContent,
   InputContactMessageContent,
   InputInvoiceMessageContent,
+  InputWidgetMessageContent,
+  InputSharedWidgetMessageContent,
   ChosenInlineResult,
   LabeledPrice,
   Invoice,

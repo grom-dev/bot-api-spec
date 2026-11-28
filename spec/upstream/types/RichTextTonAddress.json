@@ -1,0 +1,24 @@
+{
+  "name": "RichTextTonAddress",
+  "description": "An address in the TON blockchain.",
+  "fields": [
+    {
+      "name": "type",
+      "rawType": "String",
+      "required": true,
+      "description": "Type of the rich text, always “ton\\_address”"
+    },
+    {
+      "name": "text",
+      "rawType": "RichText",
+      "required": true,
+      "description": "Text of the address"
+    },
+    {
+      "name": "address",
+      "rawType": "String",
+      "required": true,
+      "description": "The address"
+    }
+  ]
+}

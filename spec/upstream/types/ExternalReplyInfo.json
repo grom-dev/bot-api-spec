@@ -93,6 +93,12 @@
       "description": "Message is a voice message, information about the file"
     },
     {
+      "name": "widget",
+      "rawType": "Widget",
+      "required": false,
+      "description": "Message is an HTML widget, information about the widget"
+    },
+    {
       "name": "has_media_spoiler",
       "rawType": "True",
       "required": false,

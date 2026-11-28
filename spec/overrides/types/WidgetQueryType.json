@@ -1,0 +1,16 @@
+{
+  "oneOf": [
+    {
+      "type": "api-type",
+      "name": "WidgetQueryTypeData"
+    },
+    {
+      "type": "api-type",
+      "name": "WidgetQueryTypeSignData"
+    },
+    {
+      "type": "api-type",
+      "name": "WidgetQueryTypeSentTransaction"
+    }
+  ]
+}

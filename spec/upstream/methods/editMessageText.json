@@ -1,6 +1,6 @@
 {
   "name": "editMessageText",
-  "description": "Use this method to edit text, rich and [game](https://core.telegram.org/bots/api#games) messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.",
+  "description": "Use this method to edit text, rich and [game](https://core.telegram.org/bots/api#games) messages. On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.",
   "parameters": [
     {
       "name": "business_connection_id",
@@ -12,7 +12,7 @@
       "name": "chat_id",
       "rawType": "Integer or String",
       "required": false,
-      "description": "Required if _inline\\_message\\_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`."
+      "description": "Required if _inline\\_message\\_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`."
     },
     {
       "name": "message_id",
@@ -54,7 +54,7 @@
       "name": "rich_message",
       "rawType": "InputRichMessage",
       "required": false,
-      "description": "New rich content of the message; required if _text_ isn't specified. Direct upload of new files and explicit upload of files by a URL isn't supported when an inline message is edited."
+      "description": "New rich content of the message; required if _text_ isn't specified. Direct upload of new files and explicit upload of files by a URL aren't supported when an inline message is edited."
     },
     {
       "name": "reply_markup",

@@ -1,6 +1,6 @@
 {
   "name": "editMessageLiveLocation",
-  "description": "Use this method to edit live location messages. A location can be edited until its _live\\_period_ expires or editing is explicitly disabled by a call to [stopMessageLiveLocation](https://core.telegram.org/bots/api#stopmessagelivelocation). On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned, otherwise _True_ is returned.",
+  "description": "Use this method to edit live location messages. A location can be edited until its _live\\_period_ expires or editing is explicitly disabled by a call to [stopMessageLiveLocation](https://core.telegram.org/bots/api#stopmessagelivelocation). On success, if the edited message is not an inline message, the edited [Message](https://core.telegram.org/bots/api#message) is returned; otherwise, _True_ is returned.",
   "parameters": [
     {
       "name": "business_connection_id",
@@ -12,7 +12,7 @@
       "name": "chat_id",
       "rawType": "Integer or String",
       "required": false,
-      "description": "Required if _inline\\_message\\_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`."
+      "description": "Required if _inline\\_message\\_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`."
     },
     {
       "name": "message_id",

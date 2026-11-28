@@ -1,6 +1,6 @@
 {
   "name": "InlineQueryResultPhoto",
-  "description": "Represents a link to a photo. By default, this photo will be sent by the user with optional caption. Alternatively, you can use _input\\_message\\_content_ to send a message with the specified content instead of the photo.",
+  "description": "Represents a link to a photo. By default, this photo will be sent by the user with an optional caption. Alternatively, you can use _input\\_message\\_content_ to send a message with the specified content instead of the photo.",
   "fields": [
     {
       "name": "type",

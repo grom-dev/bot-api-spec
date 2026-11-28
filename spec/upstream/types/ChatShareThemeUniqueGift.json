@@ -1,0 +1,18 @@
+{
+  "name": "ChatShareThemeUniqueGift",
+  "description": "The theme based on a unique gift owned by the user or the chat.",
+  "fields": [
+    {
+      "name": "type",
+      "rawType": "String",
+      "required": true,
+      "description": "Type of the theme, always “unique\\_gift”"
+    },
+    {
+      "name": "gift",
+      "rawType": "UniqueGift",
+      "required": true,
+      "description": "The gift"
+    }
+  ]
+}

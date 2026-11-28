@@ -1,0 +1,96 @@
+{
+  "name": "setMySettings",
+  "description": "Use this method to change the settings of the bot. Settings that aren't specified remain unchanged. Returns _True_ on success.",
+  "parameters": [
+    {
+      "name": "supports_inline_queries",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Pass _True_ to enable [inline mode](https://core.telegram.org/bots/api#inline-mode) for the bot or _False_ to disable it"
+    },
+    {
+      "name": "inline_query_placeholder",
+      "rawType": "String",
+      "required": false,
+      "description": "New placeholder for inline queries, which is shown in the input field after the bot's username. Pass an empty string to use the default placeholder."
+    },
+    {
+      "name": "needs_inline_query_location",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Pass _True_ to request the location of the user with every inline query to the bot or _False_ to stop requesting it"
+    },
+    {
+      "name": "inline_feedback_share_denominator",
+      "rawType": "Integer",
+      "required": false,
+      "description": "Denominator of the share of [chosen inline results](https://core.telegram.org/bots/api#choseninlineresult) received by the bot; the bot receives 1 out of _inline\\_feedback\\_share\\_denominator_ chosen results. Must be one of 1, 10, 100, or 1000. Pass 0 to stop receiving chosen inline results."
+    },
+    {
+      "name": "can_join_groups",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Pass _True_ to allow adding the bot to groups or _False_ to disallow it"
+    },
+    {
+      "name": "can_read_all_group_messages",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Pass _True_ to disable [privacy mode](https://core.telegram.org/bots/features#privacy-mode) for the bot or _False_ to enable it"
+    },
+    {
+      "name": "can_connect_to_business",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Pass _True_ to allow connecting the bot to user accounts to manage them or _False_ to disallow it"
+    },
+    {
+      "name": "can_manage_bots",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Pass _True_ to allow creating other bots that will be controlled by the bot or _False_ to disallow it"
+    },
+    {
+      "name": "supports_guest_queries",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Pass _True_ to allow guest queries to the bot from chats it isn't a member of or _False_ to disallow them"
+    },
+    {
+      "name": "supports_join_request_queries",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Pass _True_ to allow assigning the bot to process join request queries or _False_ to disallow it"
+    },
+    {
+      "name": "has_topics_enabled",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Pass _True_ to enable forum topic mode in private chats with the bot or _False_ to disable it"
+    },
+    {
+      "name": "allows_users_to_create_topics",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Pass _True_ to allow users to create and delete topics in private chats with the bot or _False_ to disallow it"
+    },
+    {
+      "name": "has_topic_sidebar",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Pass _True_ to show topics in private chats with the bot in a sidebar or _False_ to stop showing them in a sidebar"
+    },
+    {
+      "name": "can_communicate_with_bots",
+      "rawType": "Boolean",
+      "required": false,
+      "description": "Pass _True_ to allow the bot to communicate with other bots in groups, private chats, and through business accounts or _False_ to disallow it"
+    },
+    {
+      "name": "callback_query_mode",
+      "rawType": "String",
+      "required": false,
+      "description": "Mode in which the bot receives [callback queries](https://core.telegram.org/bots/api#callbackquery) from buttons in messages sent by the bot. Must be one of “default” (the field _message_ is always used and contains an [InaccessibleMessage](https://core.telegram.org/bots/api#inaccessiblemessage) if the message is inaccessible to the bot), “auto” (the field _inline\\_message\\_id_ is used instead of the field _message_ if the message is inaccessible to the bot; the field _message_ can still contain an inaccessible message if the message has just been deleted), or “inline” (the field _inline\\_message\\_id_ is always used instead of the field _message_)."
+    }
+  ]
+}

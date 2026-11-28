@@ -1,0 +1,18 @@
+{
+  "name": "TonWalletCardSticker",
+  "description": "This object describes a sticker on a TON wallet card.",
+  "fields": [
+    {
+      "name": "position",
+      "rawType": "AreaPosition",
+      "required": true,
+      "description": "Position of the sticker on the card"
+    },
+    {
+      "name": "nft",
+      "rawType": "TonNft",
+      "required": true,
+      "description": "The NFT shown as the sticker"
+    }
+  ]
+}

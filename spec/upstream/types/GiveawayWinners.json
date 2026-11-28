@@ -72,7 +72,7 @@
       "name": "prize_description",
       "rawType": "String",
       "required": false,
-      "description": "Description of additional giveaway prize"
+      "description": "Description of an additional giveaway prize"
     }
   ]
 }

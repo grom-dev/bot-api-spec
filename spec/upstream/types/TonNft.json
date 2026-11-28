@@ -1,0 +1,48 @@
+{
+  "name": "TonNft",
+  "description": "This object represents an NFT in the TON blockchain.",
+  "fields": [
+    {
+      "name": "address",
+      "rawType": "String",
+      "required": true,
+      "description": "Address of the NFT"
+    },
+    {
+      "name": "collection_address",
+      "rawType": "String",
+      "required": false,
+      "description": "Address of the collection to which the NFT belongs; omitted if unknown"
+    },
+    {
+      "name": "index",
+      "rawType": "String",
+      "required": true,
+      "description": "Index of the NFT among all NFTs from the collection as a decimal number"
+    },
+    {
+      "name": "name",
+      "rawType": "String",
+      "required": true,
+      "description": "Name of the NFT"
+    },
+    {
+      "name": "description",
+      "rawType": "String",
+      "required": true,
+      "description": "Description of the NFT"
+    },
+    {
+      "name": "attributes",
+      "rawType": "Array of TonNftAttribute",
+      "required": false,
+      "description": "Attributes of the NFT"
+    },
+    {
+      "name": "gift",
+      "rawType": "UniqueGift",
+      "required": false,
+      "description": "The unique gift corresponding to the NFT"
+    }
+  ]
+}

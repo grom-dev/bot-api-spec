@@ -1,0 +1,24 @@
+{
+  "name": "ChatShareThemeEmoji",
+  "description": "The theme with emoji placed on a background.",
+  "fields": [
+    {
+      "name": "type",
+      "rawType": "String",
+      "required": true,
+      "description": "Type of the theme, always “emoji”"
+    },
+    {
+      "name": "emojis",
+      "rawType": "Array of EmojiType",
+      "required": true,
+      "description": "The emoji; 0-6 regular or custom emoji"
+    },
+    {
+      "name": "background_backdrop_id",
+      "rawType": "Integer",
+      "required": false,
+      "description": "Identifier of the backdrop used as the background; omitted if the default background is used. Use [getChatShareThemeBackdrops](https://core.telegram.org/bots/api#getchatsharethemebackdrops) to get details about the backdrop."
+    }
+  ]
+}

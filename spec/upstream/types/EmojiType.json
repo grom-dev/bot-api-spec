@@ -1,0 +1,5 @@
+{
+  "name": "EmojiType",
+  "description": "This object describes an emoji. Currently, it can be one of\n\n-   [EmojiTypeEmoji](https://core.telegram.org/bots/api#emojitypeemoji)\n-   [EmojiTypeCustomEmoji](https://core.telegram.org/bots/api#emojitypecustomemoji)",
+  "fields": null
+}

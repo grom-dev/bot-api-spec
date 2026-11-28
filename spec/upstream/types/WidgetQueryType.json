@@ -1,0 +1,5 @@
+{
+  "name": "WidgetQueryType",
+  "description": "This object describes the type of a query from a widget. Currently, it can be one of\n\n-   [WidgetQueryTypeData](https://core.telegram.org/bots/api#widgetquerytypedata)\n-   [WidgetQueryTypeSignData](https://core.telegram.org/bots/api#widgetquerytypesigndata)\n-   [WidgetQueryTypeSentTransaction](https://core.telegram.org/bots/api#widgetquerytypesenttransaction)",
+  "fields": null
+}

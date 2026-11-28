@@ -12,7 +12,7 @@
       "name": "user",
       "rawType": "User",
       "required": true,
-      "description": "User for which the gift code was created"
+      "description": "User for whom the gift code was created"
     }
   ]
 }

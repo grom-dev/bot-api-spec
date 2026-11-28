@@ -12,7 +12,7 @@
       "name": "temperature",
       "rawType": "Float",
       "required": true,
-      "description": "Temperature, in degree Celsius"
+      "description": "Temperature, in degrees Celsius"
     },
     {
       "name": "emoji",

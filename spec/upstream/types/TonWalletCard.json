@@ -1,0 +1,30 @@
+{
+  "name": "TonWalletCard",
+  "description": "This object describes a TON wallet card, which is shown on the profile page of a user to everyone.",
+  "fields": [
+    {
+      "name": "address",
+      "rawType": "String",
+      "required": true,
+      "description": "Address of the wallet"
+    },
+    {
+      "name": "amount",
+      "rawType": "String",
+      "required": true,
+      "description": "Balance of the wallet, in the _smallest units_ of the cryptocurrency, as a decimal number"
+    },
+    {
+      "name": "stickers",
+      "rawType": "Array of TonWalletCardSticker",
+      "required": true,
+      "description": "Stickers placed on the card"
+    },
+    {
+      "name": "background_nft_address",
+      "rawType": "String",
+      "required": false,
+      "description": "Address of the NFT of one of the stickers, whose colors must be used for the card background; omitted if the default background must be used"
+    }
+  ]
+}

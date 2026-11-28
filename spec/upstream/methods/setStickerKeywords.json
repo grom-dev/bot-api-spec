@@ -12,7 +12,7 @@
       "name": "keywords",
       "rawType": "Array of String",
       "required": false,
-      "description": "A JSON-serialized list of 0-20 search keywords for the sticker with total length of up to 64 characters"
+      "description": "A JSON-serialized list of 0-20 search keywords for the sticker with a total length of up to 64 characters"
     }
   ]
 }

@@ -1,0 +1,12 @@
+{
+  "oneOf": [
+    {
+      "type": "api-type",
+      "name": "EmojiTypeEmoji"
+    },
+    {
+      "type": "api-type",
+      "name": "EmojiTypeCustomEmoji"
+    }
+  ]
+}
