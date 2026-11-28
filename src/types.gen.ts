@@ -17125,7 +17125,25 @@ const RichMessageButton = t({
     {
       name: 'style',
       type: {
-        type: 'str',
+        type: 'union',
+        types: [
+          {
+            type: 'str',
+            literal: 'danger',
+          },
+          {
+            type: 'str',
+            literal: 'success',
+          },
+          {
+            type: 'str',
+            literal: 'primary',
+          },
+          {
+            type: 'str',
+            literal: 'link',
+          },
+        ],
       },
       description: {
         markdown: 'Style of the button. Must be one of “danger”, “success”, “primary”, or “link” (the button is shown as a regular link without borders). Apps may use theme-specific colors for the button background and text based on the style. The style “link” is allowed only for callback buttons.',
@@ -24398,7 +24416,7 @@ const InputInvoiceMessageContent = t({
         type: 'str',
       },
       description: {
-        markdown: 'A JSON-serialized object for data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.',
+        markdown: 'An object for data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.',
       },
       required: false,
     },

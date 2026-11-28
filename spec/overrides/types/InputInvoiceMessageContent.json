@@ -5,6 +5,9 @@
     },
     "suggested_tip_amounts": {
       "description": "An array of suggested amounts of tips in the _smallest units_ of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed _max\\_tip\\_amount_."
+    },
+    "provider_data": {
+      "description": "An object for data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider."
     }
   }
 }
